@@ -1,0 +1,98 @@
+.page {
+  padding: clamp(2rem, 6vw, 4rem) 1rem;
+  background: #f4f2ed;
+  color: #26352c;
+}
+
+.page h1 {
+  margin: 0 0 1.25rem;
+  color: inherit;
+  font-size: 2rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.page form {
+  box-sizing: border-box;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #c5d6c6;
+  border-radius: 16px;
+  background: #edf4ed;
+  text-align: left;
+}
+
+.page form p {
+  margin: 0 0 1.25rem;
+}
+
+.page label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.page input,
+.page button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.page input {
+  border: 1px solid #aeb7ad;
+  background: #fff;
+  color: #26352c;
+}
+
+.page button {
+  border: 0;
+  background: #304638;
+  color: #fffaf0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page button:hover {
+  background: #26352c;
+}
+.passwordGroup {
+  margin-bottom: 1.25rem;
+}
+
+.passwordField {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.passwordField input {
+  padding-right: 3.5rem;
+}
+
+.page .eyeButton {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: #304638;
+}
+
+.page .eyeButton:hover {
+  background: #dce8de;
+}
+.fieldError {
+  color: #b91c1c;
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+}

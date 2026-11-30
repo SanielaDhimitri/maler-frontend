@@ -1,0 +1,156 @@
+.card {
+  box-sizing: border-box;
+  width: min(620px, calc(100% - 2rem));
+  margin: clamp(1.5rem, 5vw, 3.5rem) auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #d5ded2;
+  border-top: 5px solid #344638;
+  border-radius: 16px;
+  background: #f5f7f3;
+  box-shadow: 0 10px 28px rgb(38 53 44 / 10%);
+  color: #26352c;
+  text-align: left;
+}
+
+.card h1 {
+  margin: 0;
+  color: #25392c;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.2;
+}
+
+.card p {
+  margin: 0.75rem 0;
+  line-height: 1.55;
+}
+
+.requestPreview {
+  margin: 1.25rem 0;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid #d5ded2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.requestNumber,
+.status {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #e8efe5;
+  color: #304638;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.status[data-status='AFVENTER'] {
+  background: #fff0c9;
+  color: #654500;
+}
+
+.status[data-status='ANNULLERET'] {
+  background: #fbe4e0;
+  color: #8a302b;
+}
+
+.requestPreview h2 {
+  margin: 0.85rem 0 1rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.requestInfo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.85rem;
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid #dce5da;
+}
+
+
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d5ded2;
+}
+
+.actions a,
+.actions button {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actions a {
+  border-color: #b6c6b7;
+  background: #fff;
+  color: #304638;
+}
+
+.actions a:hover {
+  background: #e8efe5;
+}
+
+.actions button {
+  border-color: #963b35;
+  background: #963b35;
+  color: #fff;
+}
+
+.actions button:hover:not(:disabled) {
+  background: #7d2c27;
+}
+
+.actions :focus-visible {
+  outline: 2px solid #344638;
+  outline-offset: 3px;
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.card .error {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fbe4e0;
+  color: #8a302b;
+}
+.requestInfo dt {
+  color: #5b6b60;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.requestInfo dd {
+  margin: 0.3rem 0 0;
+  color: #25392c;
+  font-size: 1.05rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

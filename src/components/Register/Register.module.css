@@ -1,0 +1,74 @@
+.table {
+  width: 100%;
+  max-width: 640px;
+  margin: 1.5rem auto;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table td {
+  padding: 0.85rem;
+  border: 1px solid #c5d6c6;
+  background: #f4f2ed;
+  color: #26352c;
+}
+
+.table thead td {
+  background: #304638;
+  color: #fffaf0;
+}
+
+.table thead h1 {
+  margin: 0;
+  color: inherit;
+  font-size: 1.5rem;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: #edf4ed;
+}
+
+.table input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #aeb7ad;
+  border-radius: 6px;
+  font: inherit;
+}
+.submitButton {
+  display: block;
+  margin: 0.75rem auto 2rem;
+  padding: 0.9rem 2rem;
+  background: #304638;
+  color: #fffaf0;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+}
+.passwordField {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.passwordField button {
+  padding: 0 0.75rem;
+  border: 1px solid #aeb7ad;
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #304638;
+  cursor: pointer;
+}
+.passwordField input {
+  min-width: 0;
+}
+.table thead h1 {
+  text-align: center;
+}
+.fieldError {
+  display: block;
+  margin-top: 0.35rem;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}

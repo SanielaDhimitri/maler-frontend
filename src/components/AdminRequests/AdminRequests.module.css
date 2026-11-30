@@ -1,0 +1,133 @@
+.tableArea,
+.pageActions {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 1.25rem auto;
+}
+
+.tableArea {
+  overflow-x: auto;
+  border: 1px solid #d5ded2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tableArea table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  color: #26352c;
+  text-align: left;
+}
+
+.tableArea th,
+.tableArea td {
+  padding: 0.8rem 1rem;
+}
+
+.tableArea thead {
+  background: #344638;
+  color: #fff;
+}
+
+.tableArea th {
+  white-space: nowrap;
+}
+
+.tableArea td {
+  border-bottom: 1px solid #e1e7df;
+}
+
+.tableArea tbody tr:nth-child(even) {
+  background: #f5f7f3;
+}
+
+.tableArea tbody tr:hover {
+  background: #edf2eb;
+}
+
+.tableArea tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #c8d6c6;
+  border-radius: 8px;
+  background: #e8efe5;
+  color: #2d4534;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.actionButton:hover:not(:disabled) {
+  background: #d7e5d4;
+}
+
+.deleteButton {
+  border-color: #e8c7c4;
+  background: #fff1ef;
+  color: #8a302b;
+}
+
+.tableArea .deleteButton:hover {
+  background: #fbe0dc;
+  color: #8a302b;
+}
+.actionButton:focus-visible {
+  outline: 2px solid #344638;
+  outline-offset: 3px;
+}
+
+.actionButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.tableArea .offerStatus[data-offer-label='Mangler tilbud'] {
+  background: #edf0f3;
+  color: #414d59;
+  border-color: #d7dce2;
+}
+
+.tableArea .offerStatus[data-offer-label='Afventer svar'],
+.requestStatus[data-status='AFVENTER'] {
+  background: #fff0c9;
+  color: #654500;
+  border-color: #ead391;
+}
+
+.tableArea .offerStatus[data-offer-label='Tilbud accepteret'],
+.requestStatus[data-status='GODKENDT'] {
+  background: #dcf2e3;
+  color: #205b35;
+  border-color: #b6d9c0;
+}
+
+.tableArea .offerStatus[data-offer-label='Tilbud annulleret'],
+.requestStatus[data-status='ANNULLERET'],
+.requestStatus[data-status='AFVIST'] {
+  background: #fbe4e0;
+  color: #8a302b;
+  border-color: #ebc2bd;
+}
+
+.requestStatus {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}

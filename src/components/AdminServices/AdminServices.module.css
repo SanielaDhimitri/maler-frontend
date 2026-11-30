@@ -1,0 +1,146 @@
+
+.adminPage {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  color: #26352c;
+}
+
+.adminPage h1 {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.backLink,
+.adminPage button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.6rem 1rem;
+  border: 1px solid #b8cdbb;
+  border-radius: 8px;
+  background: #dce8de;
+  color: #26352c;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.adminPage .offerButton {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 1.5rem;
+}
+
+.adminPage .offerButton,
+.adminPage form button[type='submit'] {
+  border-color: #304638;
+  background: #304638;
+  color: #fff;
+}
+
+.adminPage form {
+  box-sizing: border-box;
+  width: min(100%, 36rem);
+  margin: 0 auto 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #c5d6c6;
+  border-radius: 14px;
+  background: #edf4ed;
+  text-align: left;
+  scroll-margin-top: 7rem;
+}
+
+.adminPage form h2 {
+  margin: 0 0 1rem;
+}
+
+.adminPage form label {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.adminPage input,
+.adminPage textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #aebfaf;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.adminPage textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 1rem;
+  border: 1px solid #c5d6c6;
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  background: #304638;
+  color: #fff;
+}
+
+.table td {
+  background: #f4f2ed;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: #edf4ed;
+}
+
+.table button,
+.adminPage form button {
+  margin: 0.25rem 0.5rem 0.25rem 0;
+}
+
+.adminPage .deleteButton {
+  border-color: #d8b5ad;
+  background: #f5e6e2;
+  color: #7a3028;
+}
+
+.backLink:hover,
+.adminPage button:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.adminPage :focus-visible {
+  outline: 2px solid #304638;
+  outline-offset: 3px;
+}
+
+.adminPage button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.adminPage [role='alert'] {
+  color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .table th,
+  .table td {
+    padding: 0.6rem;
+  }
+}

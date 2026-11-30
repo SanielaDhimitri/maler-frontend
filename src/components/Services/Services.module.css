@@ -1,0 +1,78 @@
+.backLink {
+  display: inline-block;
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid #b8cdbb;
+  border-radius: 8px;
+  background: #dce8de;
+  color: #26352c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  background: #cbdccc;
+}
+
+.backLink:focus-visible {
+  outline: 2px solid #304638;
+  outline-offset: 3px;
+}
+
+/* Tabel med ydelser */
+.table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  text-align: left;
+  color: #26352c;
+}
+
+.table th,
+.table td {
+  padding: 1.2rem 1.5rem;
+  border: 1px solid #c5d6c6;
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  background: #dce8de;
+}
+
+.table td {
+  background: #f4f2ed;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: #edf4ed;
+}
+
+@media (max-width: 600px) {
+  .table th,
+  .table td {
+    padding: 0.75rem;
+  }
+}
+.offerButton {
+  padding: 1rem 2.5rem;
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 14px;
+  background: #304638;
+  color: #fffaf0;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.offerButton:hover {
+  background: #26352c;
+  transform: translateY(-2px);
+}
+
+.offerButton:focus-visible {
+  outline: 3px solid #839b82;
+  outline-offset: 4px;
+}

@@ -1,0 +1,76 @@
+/* Navbar og konto */
+.navbar,
+.account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Navbar */
+.navbar {
+  padding: 1rem;
+  background: #f4f2ed;
+  border-bottom: 1px solid #d3dfd2;
+  color: #26352c;
+}
+
+/* Konto til højre */
+.account {
+  margin-left: auto;
+}
+
+/* Alle fire knapper */
+.navbar .ydelserButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+
+  border: 1px solid #304638;
+  border-radius: 8px;
+  background: #dce8de;
+  color: #304638;
+
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Understregning ved hover */
+.navbar .ydelserButton:hover {
+  background: #cbdccc;
+  color: #304638;
+  text-decoration: underline;
+}
+
+/* Telefonnummer */
+.account a {
+  color: #0055ee;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.account a:hover {
+  text-decoration: underline;
+}
+.navbar .account button.logoutButton {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+}
+
+.navbar .account button.logoutButton:hover {
+  background-color: #991b1b;
+  border-color: #991b1b;
+}
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}

@@ -1,0 +1,87 @@
+.page {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  color: #26352c;
+}
+
+.page h1 {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.backLink {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 1px solid #d3dfd2;
+  border-radius: 8px;
+  background: #dce8de;
+  color: #26352c;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  background: #cbdccc;
+}
+
+.tableArea {
+  overflow-x: auto;
+  border: 1px solid #d3dfd2;
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 1rem;
+}
+
+.table th {
+  background: #304638;
+  color: #fff;
+}
+
+.table td {
+  border-top: 1px solid #d3dfd2;
+  overflow-wrap: anywhere;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #edf2eb;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.deleteButton {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #a53629;
+  border-radius: 8px;
+  background-color: #fff5f3;
+  color: #922b21;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background-color: #922b21;
+  color: #fff;
+}
+
+.deleteButton:focus-visible {
+  outline: 2px solid #922b21;
+  outline-offset: 3px;
+}
+
+.deleteButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

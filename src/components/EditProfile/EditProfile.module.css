@@ -1,0 +1,151 @@
+
+.page {
+  box-sizing: border-box;
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 35px;
+  background: #f4f2ed;
+  border-radius: 16px;
+  color: #26352c;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.page p {
+  text-align: center;
+  font-size: 17px;
+  margin-top: 25px;    /* Luft mellem overskrift og tekst */
+  margin-bottom: 30px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.saveButton {
+  background: #dce8de;
+  color: #26352c;
+  border: 1px solid #304638;
+  cursor: pointer;
+}
+
+.saveButton:hover:not(:disabled) {
+  background: #cbdccc;
+}
+
+.saveButton:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+/* Fælles design for begge knapper */
+.saveButton,
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: 14px 25px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  line-height: 1.2;
+  transition: background 0.2s;
+}
+
+/* Gem ændringer */
+.saveButton {
+  background: #dce8de;
+  color: #26352c;
+  border: 1px solid #304638;
+  cursor: pointer;
+}
+
+.saveButton:hover:not(:disabled) {
+  background: #cbdccc;
+}
+
+.saveButton:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Annuller */
+.backButton {
+  background: #e8e5dc;
+  color: #26352c;
+  border: 1px solid #c9c7bd;
+  cursor: pointer;
+}
+
+.backButton:hover {
+  background: #d8d5ca;
+}
+
+@media (max-width: 480px) {
+  .page {
+    margin: 20px 12px;
+    padding: 24px 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+  margin: 35px auto 0;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #c9c7bd;
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+}
+
+.form input:focus {
+  outline: 2px solid #a5bba9;
+}

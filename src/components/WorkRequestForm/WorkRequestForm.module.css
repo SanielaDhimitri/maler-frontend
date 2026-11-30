@@ -1,0 +1,103 @@
+.tilbud {
+  box-sizing: border-box;
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #dce8de;
+  color: #26352c;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.tilbud label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.tilbud input,
+.tilbud textarea,
+.tilbud select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 54px;
+  padding: 0.75rem;
+  border: 1px solid #aeb7ad;
+  border-radius: 6px;
+  background: #fff;
+  color: #26352c;
+  font: inherit;
+}
+
+.tilbud textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.sfond {
+  
+  padding: 2rem 1rem;
+}
+.tilbud h2 {
+  margin: 0 0 0.75rem;
+  color: #304638;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.tilbud button {
+  display: block;
+  min-width: 220px;
+  margin: 1.5rem auto 0;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  background: #304638;
+  color: #fffaf0;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.tilbud button:hover {
+  background: #26352c;
+  transform: translateY(-2px);
+}
+
+.tilbud button:focus-visible {
+  outline: 3px solid #839b82;
+  outline-offset: 3px;
+}
+.tilbud > p {
+  margin: 0 0 1.5rem;
+  color: #40564a;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.tilbud form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tilbud form > p {
+  margin: 0;
+}
+
+.tilbud label {
+  display: grid;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+.fieldError {
+  display: block;
+  color: #b91c1c;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+}

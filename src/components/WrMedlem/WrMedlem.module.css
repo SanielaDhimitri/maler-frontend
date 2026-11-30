@@ -1,0 +1,144 @@
+.sfond {
+  padding: clamp(1.25rem, 5vw, 3.5rem) 1rem;
+  background: #f3f5f0;
+}
+
+.tilbud {
+  box-sizing: border-box;
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border: 1px solid #d5ded2;
+  border-radius: 18px;
+  background: #fff;
+  color: #23332a;
+  text-align: left;
+}
+
+.tilbud h1 {
+  margin: 0 0 1.5rem;
+  color: #25382b;
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.profile {
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d7e3d5;
+  border-radius: 12px;
+  background: #edf3eb;
+  overflow-wrap: anywhere;
+}
+
+.profile h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.1rem;
+}
+
+.profile p {
+  margin: 0.35rem 0;
+  line-height: 1.5;
+}
+
+.profile strong {
+  color: #42584a;
+  font-weight: 600;
+}
+
+.tilbud form > p {
+  margin: 0 0 1.1rem;
+}
+
+.tilbud label {
+  display: block;
+  font-weight: 650;
+}
+
+.tilbud select,
+.tilbud textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.45rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #aebdaf;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.tilbud select {
+  min-height: 48px;
+}
+
+.tilbud textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.tilbud button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1.1rem;
+  border: 0;
+  border-radius: 9px;
+  background: #344638;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tilbud button:hover:not(:disabled) {
+  background: #c5dcf5;
+  color: #203d5c;
+}
+
+.tilbud button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tilbud :focus-visible {
+  outline: 2px solid #3c678e;
+  outline-offset: 3px;
+}
+
+.tilbud [role='alert'] {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fff0ed;
+  color: #8a302b;
+}
+
+.tilbud > p:last-child {
+  margin: 1.25rem 0 0;
+}
+
+.tilbud a {
+  color: #344638;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.backButton {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 22px;
+  background-color: #dce8de;
+  color: #26352c;
+  border: 1px solid #304638;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.backButton:hover {
+  background-color: #304638;
+  color: white;
+  transform: translateY(-2px);
+}

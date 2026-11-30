@@ -1,0 +1,35 @@
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 1rem;
+}
+
+.menu a,
+.menu button {
+  display: grid;
+  place-items: center;
+  min-height: 88px;
+  padding: 1rem;
+  border: 1px solid #d3dfd2;
+  border-radius: 12px;
+  background: #304638;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: #26352c;
+}
+
+.menu button:disabled {
+  background: #f4f2ed;
+  color: #536258;
+}

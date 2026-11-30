@@ -1,0 +1,80 @@
+.footer {
+  color: #26352c;
+}
+
+.title {
+  padding: 1.5rem 1rem;
+   background: #dce8de;
+  text-align: center;
+}
+
+.title h2,
+.title p {
+  margin: 0;
+}
+
+.title p {
+  margin-top: 0.4rem;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+ background: #304638;
+  text-align: left;
+}
+
+.details section {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.details h3 {
+  margin: 0 0 0.35rem;
+  color: #fffaf0;
+}
+
+.details a,
+.details a:visited {
+  color: #fffaf0;
+  overflow-wrap: anywhere;
+}
+
+.details a:hover,
+.details a:focus-visible {
+  color: #b9d7ff;
+}
+
+.social a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.social svg {
+  color: #b9d7ff;
+}
+
+
+.title button.offerButton {
+  margin-top: 1.25rem;
+  min-height: 54px;
+  min-width: 180px;
+  padding: 0.9rem 2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #304638;
+  color: #fffaf0;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.title button.offerButton:hover {
+  background: #26352c;
+}

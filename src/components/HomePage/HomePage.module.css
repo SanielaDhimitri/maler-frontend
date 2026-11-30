@@ -1,0 +1,164 @@
+.homePage {
+  min-height: 100vh;
+  background: #f4f2ed;
+  color: #26352c;
+}
+
+.hero {
+  box-sizing: border-box;
+  min-height: 27rem;
+  padding: 4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fffaf0;
+
+  background-image:
+    linear-gradient(rgba(25, 22, 18, 0.48), rgba(25, 22, 18, 0.48)),
+    url("/hero.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+
+.hero p {
+  margin: 0 0 1.25rem;
+  color: #fffaf0;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero h1 {
+  max-width: 55rem;
+  margin: 0;
+  color: #fffaf0;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.4);
+}
+
+
+/* HowItWorks */
+.section {
+  box-sizing: border-box;
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 3rem clamp(1rem, 5vw, 4rem) 4rem;
+  text-align: center;
+}
+
+.offerContainer {
+  margin-bottom: 2.5rem;
+}
+
+.offerButton {
+  padding: 1rem 2.5rem;
+  border: 0;
+  border-radius: 14px;
+  background: #304638;
+  color: #fffaf0;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.offerButton:hover {
+  background: #26352c;
+  transform: translateY(-2px);
+}
+
+.offerButton:focus-visible {
+  outline: 3px solid #839b82;
+  outline-offset: 4px;
+}
+
+.section h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.intro {
+  max-width: 52rem;
+  margin: 0 auto 2rem;
+  padding: 1rem 1.5rem;
+  border-left: 4px solid #839b82;
+  border-radius: 10px;
+  background: #e5ece4;
+  color: #40564a;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+  text-align: left;
+}
+
+.steps li {
+  box-sizing: border-box;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #fffaf0;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.steps li::marker {
+  color: #304638;
+  font-weight: 700;
+}
+
+.steps strong {
+  color: #26352c;
+}
+
+.steps li p {
+  margin: 0.75rem 0 0;
+}
+
+.steps li::marker {
+  color: #304638;
+  font-weight: 700;
+}
+
+.steps strong {
+  color: #26352c;
+}
+
+.steps li p {
+  margin: 0.75rem 0 0;
+}
+
+/* Tablet dhe telefon */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 22rem;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .offerButton {
+    width: 100%;
+    max-width: 22rem;
+  }
+}

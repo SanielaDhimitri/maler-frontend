@@ -1,0 +1,173 @@
+.member {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+  color: #26352c;
+  text-align: left;
+}
+
+.member h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.member section {
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #d3dfd2;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.member section:first-of-type {
+  background: #f4f2ed;
+}
+
+.member h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.3rem;
+}
+
+.member p {
+  margin: 0.35rem 0;
+  overflow-wrap: anywhere;
+}
+
+.member table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.member th,
+.member td {
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.member th {
+  background: #dce8de;
+  color: #26352c;
+}
+
+.member td {
+  border-bottom: 1px solid #e3e9e3;
+}
+
+.member tbody tr:nth-child(even) {
+  background: #f7f9f6;
+}
+
+.member td:nth-child(2),
+.member summary {
+  color: #304638;
+  font-weight: 600;
+}
+
+.member details + details {
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 480px) {
+  .member th,
+  .member td {
+    padding: 0.5rem 0.35rem;
+    font-size: 0.875rem;
+  }
+}
+
+.status[data-status='AFVENTER'] {
+  background: #fef3c7; /* Gul */
+  color: #78350f;
+}
+
+.status[data-status='ACCEPTERET'] {
+  background: #ccfbf1; /* Grøn */
+  color: #115e59;
+}
+
+.status[data-status='ANNULLERET'] {
+  background: #e5e7eb; /* Grå */
+  color: #374151;
+}
+.offerButton {
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background: #e8efe5;
+  color: #304638;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.offerButton:hover {
+  background: #d7e5d4;
+}
+.requestAction {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0 2rem;
+}
+
+.requestAction .requestButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  min-height: 56px;
+  padding: 0.9rem 1.25rem;
+  border-radius: 12px;
+  background: #344638;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.requestAction .requestButton:hover {
+  background: #dcebdd;
+  color: #25382b;
+}
+.requestAction .requestButton:focus-visible {
+  outline: 2px solid #344638;
+  outline-offset: 4px;
+}
+.editButton {
+  display: inline-block;
+  background: #e8e5dc; /* Lys beige */
+  color: #26352c;
+  border: 1px solid #c9c7bd;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 12px;
+  transition: background 0.2s;
+}
+
+.editButton:hover {
+  background: #d8d5ca; /* Lidt mørkere beige */
+  color: #26352c;
+}
+
+/* Holder status på én linje */
+.status {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Giver statuskolonnen nok plads */
+.member th:nth-child(2),
+.member td:nth-child(2) {
+  min-width: 150px;
+  white-space: nowrap;
+}
