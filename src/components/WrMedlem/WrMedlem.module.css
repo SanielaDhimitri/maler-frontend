@@ -79,7 +79,7 @@
   resize: vertical;
 }
 
-.tilbud button {
+.tilbud button[type="submit"] {
   width: 100%;
   min-height: 48px;
   padding: 0.75rem 1.1rem;
@@ -92,12 +92,14 @@
   cursor: pointer;
 }
 
-.tilbud button:hover:not(:disabled) {
+.tilbud button[type="submit"]:hover:not(:disabled) {
   background: #c5dcf5;
   color: #203d5c;
 }
 
-.tilbud button:disabled {
+.tilbud button[type="submit"]:disabled,
+.tilbud select:disabled,
+.tilbud textarea:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -107,38 +109,27 @@
   outline-offset: 3px;
 }
 
-.tilbud [role='alert'] {
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  background: #fff0ed;
-  color: #8a302b;
-}
-
-.tilbud > p:last-child {
-  margin: 1.25rem 0 0;
-}
-
-.tilbud a {
-  color: #344638;
-  font-weight: 600;
-  text-underline-offset: 0.2em;
+.tilbud > :global(.alert),
+.tilbud form > :global(.alert) {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
 }
 
 .backButton {
   display: inline-block;
-  margin-top: 24px;
-  padding: 12px 22px;
-  background-color: #dce8de;
-  color: #26352c;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.375rem;
   border: 1px solid #304638;
   border-radius: 10px;
-  text-decoration: none;
+  background: #dce8de;
+  color: #26352c;
   font-weight: 600;
-  transition: all 0.2s ease;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .backButton:hover {
-  background-color: #304638;
-  color: white;
+  background: #304638;
+  color: #fff;
   transform: translateY(-2px);
 }

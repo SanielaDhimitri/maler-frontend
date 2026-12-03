@@ -4,7 +4,7 @@
 
 .title {
   padding: 1.5rem 1rem;
-   background: #dce8de;
+  background: #dce8de;
   text-align: center;
 }
 
@@ -19,17 +19,15 @@
 
 .details {
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 1.5rem 2rem;
   padding: 1.25rem clamp(1rem, 4vw, 3rem);
- background: #304638;
+  background: #304638;
   text-align: left;
 }
 
 .details section {
-  display: grid;
-  gap: 0.3rem;
   min-width: 0;
 }
 
@@ -40,6 +38,7 @@
 
 .details a,
 .details a:visited {
+  max-width: 100%;
   color: #fffaf0;
   overflow-wrap: anywhere;
 }
@@ -49,32 +48,7 @@
   color: #b9d7ff;
 }
 
-.social a {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 .social svg {
+  flex-shrink: 0;
   color: #b9d7ff;
-}
-
-
-.title button.offerButton {
-  margin-top: 1.25rem;
-  min-height: 54px;
-  min-width: 180px;
-  padding: 0.9rem 2rem;
-  border: 0;
-  border-radius: 8px;
-  background: #304638;
-  color: #fffaf0;
-  font: inherit;
-  font-size: 1.15rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.title button.offerButton:hover {
-  background: #26352c;
 }

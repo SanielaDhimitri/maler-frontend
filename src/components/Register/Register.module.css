@@ -22,6 +22,7 @@
   margin: 0;
   color: inherit;
   font-size: 1.5rem;
+  text-align: center;
 }
 
 .table tbody tr:nth-child(even) td {
@@ -31,44 +32,92 @@
 .table input {
   box-sizing: border-box;
   width: 100%;
+  min-width: 0;
+  min-height: 44px;
   padding: 0.65rem;
   border: 1px solid #aeb7ad;
   border-radius: 6px;
+  background: #fff;
+  color: #26352c;
   font: inherit;
 }
-.submitButton {
+
+.table input[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+.fieldError {
   display: block;
-  margin: 0.75rem auto 2rem;
-  padding: 0.9rem 2rem;
-  background: #304638;
-  color: #fffaf0;
-  border: 0;
-  border-radius: 8px;
-  font: inherit;
-  font-weight: 600;
+  margin-top: 0.35rem;
+  color: #b91c1c;
+  font-size: 0.9rem;
 }
+
 .passwordField {
   display: flex;
   gap: 0.5rem;
 }
 
+.passwordField input {
+  flex: 1 1 0;
+}
+
 .passwordField button {
-  padding: 0 0.75rem;
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  padding: 0;
   border: 1px solid #aeb7ad;
   border-radius: 6px;
   background: #fffaf0;
   color: #304638;
   cursor: pointer;
 }
-.passwordField input {
-  min-width: 0;
+
+.passwordField button:hover:not(:disabled) {
+  background: #dce8de;
 }
-.table thead h1 {
-  text-align: center;
-}
-.fieldError {
+
+.submitButton {
   display: block;
-  margin-top: 0.35rem;
-  color: #b91c1c;
-  font-size: 0.9rem;
+  margin: 0.75rem auto 2rem;
+  padding: 0.9rem 2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #304638;
+  color: #fffaf0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #26352c;
+}
+
+.table input:focus-visible,
+.passwordField button:focus-visible,
+.submitButton:focus-visible {
+  outline: 2px solid #304638;
+  outline-offset: 2px;
+}
+
+.passwordField button:disabled,
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .table td {
+    padding: 0.55rem 0.4rem;
+  }
+
+  .table input {
+    padding-inline: 0.5rem;
+  }
+
+  .passwordField {
+    gap: 0.25rem;
+  }
 }

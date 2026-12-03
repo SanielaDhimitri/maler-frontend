@@ -1,61 +1,19 @@
-.backLink {
-  display: inline-block;
-  margin: 1rem 0;
-  padding: 0.6rem 1rem;
-  border: 1px solid #b8cdbb;
-  border-radius: 8px;
-  background: #dce8de;
-  color: #26352c;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.backLink:hover {
-  background: #cbdccc;
-}
-
-.backLink:focus-visible {
-  outline: 2px solid #304638;
-  outline-offset: 3px;
-}
-
-/* Tabel med ydelser */
-.table {
-  width: 100%;
-  margin-top: 1.5rem;
-  border-collapse: collapse;
-  text-align: left;
+.section {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 3rem;
   color: #26352c;
 }
 
-.table th,
-.table td {
-  padding: 1.2rem 1.5rem;
-  border: 1px solid #c5d6c6;
-  overflow-wrap: anywhere;
+.offerContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
 }
 
-.table th {
-  background: #dce8de;
-}
-
-.table td {
-  background: #f4f2ed;
-}
-
-.table tbody tr:nth-child(even) td {
-  background: #edf4ed;
-}
-
-@media (max-width: 600px) {
-  .table th,
-  .table td {
-    padding: 0.75rem;
-  }
-}
 .offerButton {
+  max-width: 100%;
   padding: 1rem 2.5rem;
-  margin-top: 1rem;
   border: 0;
   border-radius: 14px;
   background: #304638;
@@ -75,4 +33,67 @@
 .offerButton:focus-visible {
   outline: 3px solid #839b82;
   outline-offset: 4px;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #b8cdbb;
+  border-radius: 8px;
+  background: #dce8de;
+  color: #26352c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  background: #cbdccc;
+  color: #26352c;
+}
+
+.backLink:focus-visible {
+  outline: 2px solid #304638;
+  outline-offset: 3px;
+}
+
+/* Tabel med ydelser */
+.table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 1.2rem 1.5rem;
+  border: 1px solid #c5d6c6;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  background: #dce8de;
+}
+
+.table td {
+  background: #f4f2ed;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: #edf4ed;
+}
+
+@media (max-width: 600px) {
+  .offerButton {
+    width: 100%;
+    max-width: 22rem;
+    padding-inline: 1rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.75rem;
+  }
 }

@@ -24,6 +24,11 @@
   line-height: 1.55;
 }
 
+.card > :global(.alert) {
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+
 .requestPreview {
   margin: 1.25rem 0;
   padding: clamp(1rem, 3vw, 1.4rem);
@@ -34,9 +39,9 @@
 
 .previewHeader {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -50,12 +55,12 @@
   font-weight: 700;
 }
 
-.status[data-status='AFVENTER'] {
+.status[data-status="AFVENTER"] {
   background: #fff0c9;
   color: #654500;
 }
 
-.status[data-status='ANNULLERET'] {
+.status[data-status="ANNULLERET"] {
   background: #fbe4e0;
   color: #8a302b;
 }
@@ -70,14 +75,26 @@
 
 .requestInfo {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
   gap: 0.85rem;
   margin: 0;
   padding-top: 0.9rem;
   border-top: 1px solid #dce5da;
 }
 
+.requestInfo dt {
+  color: #5b6b60;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
 
+.requestInfo dd {
+  margin: 0.3rem 0 0;
+  color: #25392c;
+  font-size: 1.05rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
 
 .actions {
   display: flex;
@@ -113,6 +130,7 @@
 
 .actions a:hover {
   background: #e8efe5;
+  color: #304638;
 }
 
 .actions button {
@@ -122,6 +140,7 @@
 }
 
 .actions button:hover:not(:disabled) {
+  border-color: #7d2c27;
   background: #7d2c27;
 }
 
@@ -132,25 +151,12 @@
 
 .actions button:disabled {
   opacity: 0.6;
-  cursor: wait;
+  cursor: not-allowed;
 }
 
-.card .error {
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  background: #fbe4e0;
-  color: #8a302b;
-}
-.requestInfo dt {
-  color: #5b6b60;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.requestInfo dd {
-  margin: 0.3rem 0 0;
-  color: #25392c;
-  font-size: 1.05rem;
-  font-weight: 700;
-  overflow-wrap: anywhere;
+@media (max-width: 420px) {
+  .actions a,
+  .actions button {
+    width: 100%;
+  }
 }

@@ -16,6 +16,11 @@
   line-height: 1.15;
 }
 
+.card h2 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
 .card p {
   margin: 0;
   line-height: 1.55;
@@ -50,12 +55,17 @@
   font-weight: 600;
 }
 
-.card .status[data-status='AFVENTER'] {
+.card .status[data-status="AFVENTER"] {
   background: #fbf0d2;
   color: #644800;
 }
 
-.card .status[data-status='ANNULLERET'] {
+.card .status[data-status="ACCEPTERET"] {
+  background: #dce8de;
+  color: #234b35;
+}
+
+.card .status[data-status="ANNULLERET"] {
   background: #faefed;
   color: #8a302b;
 }
@@ -98,8 +108,17 @@
   cursor: wait;
 }
 
+.actions > [role="status"] {
+  flex-basis: 100%;
+}
+
+.card > a,
 .card > p:last-child {
   margin-top: 1.5rem;
+}
+
+.card > a {
+  display: inline-block;
 }
 
 .card a {
@@ -112,7 +131,6 @@
   outline-offset: 3px;
 }
 
-.card [role='alert'] {
-  margin-top: 1rem;
-  color: #8a302b;
+.card > :global(.alert) {
+  margin: 1rem 0 0;
 }

@@ -1,13 +1,15 @@
 .card {
   box-sizing: border-box;
+  width: calc(100% - 2rem);
   max-width: 36rem;
-  margin: 2rem auto;
+  margin: clamp(1.5rem, 5vw, 2rem) auto;
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px solid #c5d6c6;
   border-radius: 14px;
-  background-color: #f4f2ed;
+  background: #f4f2ed;
   color: #26352c;
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .card h1 {
@@ -30,34 +32,35 @@
   box-sizing: border-box;
   min-height: 44px;
   padding: 0.65rem 1.1rem;
-  border: 1px solid;
+  border: 1px solid transparent;
   border-radius: 8px;
   font: inherit;
   font-weight: 600;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
 .cancelButton {
   border-color: #b8cdbb;
-  background-color: #dce8de;
+  background: #dce8de;
   color: #26352c;
 }
 
 .cancelButton:hover {
-  background-color: #cbdccc;
-  text-decoration: none;
+  background: #cbdccc;
+  color: #26352c;
 }
 
 .deleteButton {
   border-color: #b91c1c;
-  background-color: #b91c1c;
+  background: #b91c1c;
   color: #fff;
 }
 
 .deleteButton:hover:not(:disabled) {
   border-color: #991b1b;
-  background-color: #991b1b;
+  background: #991b1b;
 }
 
 .cancelButton:focus-visible,
@@ -69,8 +72,4 @@
 .deleteButton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-.error {
-  color: #b91c1c;
 }

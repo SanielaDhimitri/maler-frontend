@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import facade, { fetchFromServer } from '../../apiFacade';
-import styles from './SletYdelse.module.css';
+import { useEffect, useState } from "react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import facade from "../../apiFacade";
+import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./SletYdelse.module.css";
 
-const servicesPath = '/admin/ydelser';
+const servicesPath = "/admin/ydelser";
 
 export default function SletYdelse() {
   const { serviceId } = useParams();
@@ -11,42 +12,59 @@ export default function SletYdelse() {
 
   if (!token) return <Navigate to="/login" replace />;
 
-  if (!facade.getUserRoles().includes('ADMIN')) {
-    return <p role="alert">Du har ikke adgang til denne side.</p>;
+  if (!facade.getUserRoles().includes("ADMIN")) {
+    return <ErrorBanner errorMessage="Du har ikke adgang til denne side." />;
   }
 
-  return <DeleteConfirmation key={serviceId} serviceId={serviceId} />;
+  return (
+    <DeleteConfirmation key={serviceId} serviceId={serviceId} token={token} />
+  );
 }
 
-function DeleteConfirmation({ serviceId }) {
+function DeleteConfirmation({ serviceId, token }) {
   const navigate = useNavigate();
+  const serviceEndpoint = `/services/${encodeURIComponent(serviceId)}`;
+
+  // URL til lokal test med JSON Server.
+  // const serviceUrl = `http://localhost:4000${serviceEndpoint}`;
+
   const [service, setService] = useState(null);
-  const [loadError, setLoadError] = useState('');
-  const [deleteError, setDeleteError] = useState('');
+  const [loadError, setLoadError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
+    const { signal } = controller;
 
     async function loadService() {
       try {
-        const services = await fetchFromServer('/services', {
+        // Find ydelsen i den offentlige liste fra Java-backenden.
+        const services = await facade.fetchFromServer("/services", {
           includeAuth: false,
-          signal: controller.signal,
+          signal,
         });
-
-        if (controller.signal.aborted) return;
-
         const selected = services.find((item) => String(item.id) === serviceId);
 
-        if (selected) {
-          setService(selected);
-        } else {
-          setLoadError('Ydelsen blev ikke fundet.');
+        // Alternativ til lokal test med JSON Server.
+        // Kommentér Java-kaldet og søgningen ovenfor ud.
+        // const response = await fetch(serviceUrl, { signal });
+        // if (!response.ok && response.status !== 404) {
+        //   throw new Error("Ydelsen kunne ikke hentes.");
+        // }
+        // const selected = response.ok ? await response.json() : null;
+
+        if (signal.aborted) return;
+
+        if (!selected) {
+          setLoadError("Ydelsen blev ikke fundet.");
+          return;
         }
+
+        setService(selected);
       } catch {
-        if (!controller.signal.aborted) {
-          setLoadError('Ydelsen kunne ikke hentes.');
+        if (!signal.aborted) {
+          setLoadError("Ydelsen kunne ikke hentes.");
         }
       }
     }
@@ -60,16 +78,25 @@ function DeleteConfirmation({ serviceId }) {
     if (!service || deleting) return;
 
     setDeleting(true);
-    setDeleteError('');
+    setDeleteError("");
 
     try {
-      await fetchFromServer(`/services/${encodeURIComponent(service.id)}`, {
-        method: 'DELETE',
+      // Slet ydelsen i Java-backenden med administratorens token.
+      await facade.fetchFromServer(serviceEndpoint, {
+        method: "DELETE",
+        jwt: token,
       });
 
+      // Alternativ til lokal test med JSON Server.
+      // Kommentér Java-kaldet ovenfor ud, og brug koden herunder.
+      // const response = await fetch(serviceUrl, { method: "DELETE" });
+      // if (!response.ok) {
+      //   throw new Error("Ydelsen kunne ikke slettes.");
+      // }
+
       navigate(servicesPath, { replace: true });
-    } catch (error) {
-      setDeleteError(error.message || 'Ydelsen kunne ikke slettes.');
+    } catch {
+      setDeleteError("Ydelsen kunne ikke slettes.");
       setDeleting(false);
     }
   }
@@ -78,8 +105,8 @@ function DeleteConfirmation({ serviceId }) {
     <section className={styles.card}>
       <h1>Slet ydelse</h1>
 
-      {!service && !loadError && <p role="status">Henter ydelse…</p>}
-      {loadError && <p className={styles.error} role="alert">{loadError}</p>}
+      <ErrorBanner errorMessage={loadError} />
+      {service === null && !loadError && <p role="status">Henter ydelse…</p>}
 
       {service ? (
         <form onSubmit={handleDelete}>
@@ -88,9 +115,7 @@ function DeleteConfirmation({ serviceId }) {
           </p>
           <p>Ydelsen slettes permanent.</p>
 
-          {deleteError && (
-            <p className={styles.error} role="alert">{deleteError}</p>
-          )}
+          <ErrorBanner errorMessage={deleteError} />
 
           <div className={styles.actions}>
             {!deleting && (
@@ -104,7 +129,7 @@ function DeleteConfirmation({ serviceId }) {
               className={styles.deleteButton}
               disabled={deleting}
             >
-              {deleting ? 'Sletter…' : 'Slet permanent'}
+              {deleting ? "Sletter…" : "Slet permanent"}
             </button>
           </div>
         </form>

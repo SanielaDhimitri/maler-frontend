@@ -1,11 +1,13 @@
-import { useState } from 'react';
-import { FaEye, FaEyeSlash } from 'react-icons/fa';
-import styles from './Register.module.css';
+import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { fetchFromServer } from "../../apiFacade";
+import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./Register.module.css";
 
 function capitalizeFirstLetter(text) {
   return text.replace(
     /^(\s*)(\p{L})/u,
-    (_, spaces, letter) => spaces + letter.toLocaleUpperCase('da-DK')
+    (_, spaces, letter) => spaces + letter.toLocaleUpperCase("da-DK"),
   );
 }
 
@@ -20,58 +22,60 @@ function handleCapitalization(event) {
 
 export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [emailError, setEmailError] = useState('');
-  const [phoneError, setPhoneError] = useState('');
+  const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
 
   async function handleRegister(event) {
     event.preventDefault();
     if (isSubmitting) return;
 
-    const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    setMessage("");
+    setSuccessMessage("");
 
-    const fornavn = capitalizeFirstLetter(data.fornavn.trim());
-    const efternavn = capitalizeFirstLetter(data.efternavn.trim());
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const fornavn = capitalizeFirstLetter(String(fields.get("fornavn")).trim());
+    const efternavn = capitalizeFirstLetter(String(fields.get("efternavn")).trim());
 
     if (!fornavn || !efternavn) {
-      setMessage('Du skal skrive både fornavn og efternavn.');
+      setMessage("Du skal skrive både fornavn og efternavn.");
       return;
     }
 
-    // Backend modtager fornavn og efternavn samlet i feltet "navn".
-    data.navn = `${fornavn} ${efternavn}`;
-    data.adresse = capitalizeFirstLetter(data.adresse.trim());
-    delete data.fornavn;
-    delete data.efternavn;
+    // Backenden modtager fornavn og efternavn samlet i feltet "navn".
+    const body = {
+      navn: `${fornavn} ${efternavn}`,
+      email: String(fields.get("email")).trim(),
+      password: String(fields.get("password")),
+      telefon: String(fields.get("telefon")).trim(),
+      adresse: capitalizeFirstLetter(String(fields.get("adresse")).trim()),
+    };
 
-    setMessage('');
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(
-        'https://api.dhmalerogbyggeservice.dk/api/auth/register',
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-        }
-      );
-
-      if (!response.ok) {
-        const error = await response.json().catch(() => null);
-        setMessage(error?.message || 'Kontoen kunne ikke oprettes.');
-        return;
-      }
+      await fetchFromServer("/auth/register", {
+        method: "POST",
+        includeAuth: false,
+        body,
+      });
 
       form.reset();
-      setEmailError('');
-      setPhoneError('');
+      setEmailError("");
+      setPhoneError("");
       setShowPassword(false);
-      setMessage('Din konto er oprettet. Du kan nu logge ind.');
-    } catch {
-      setMessage('Der kunne ikke oprettes forbindelse. Prøv igen.');
+      setSuccessMessage("Din konto er oprettet. Du kan nu logge ind.");
+    } catch (error) {
+      if (error?.status === 409) {
+        setMessage("Der findes allerede en konto med den e-mailadresse.");
+      } else if (error instanceof TypeError) {
+        setMessage("Der kunne ikke oprettes forbindelse. Prøv igen.");
+      } else {
+        setMessage("Kontoen kunne ikke oprettes. Kontrollér dine oplysninger.");
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -89,56 +93,63 @@ export default function Register() {
 
           <tbody>
             <tr>
-              <td><label htmlFor="fornavn">Fornavn</label></td>
+              <td><label htmlFor="register-first-name">Fornavn</label></td>
               <td>
                 <input
-                  id="fornavn"
+                  id="register-first-name"
                   name="fornavn"
                   type="text"
                   autoComplete="given-name"
                   onChange={handleCapitalization}
+                  disabled={isSubmitting}
                   required
                 />
               </td>
             </tr>
 
             <tr>
-              <td><label htmlFor="efternavn">Efternavn</label></td>
+              <td><label htmlFor="register-last-name">Efternavn</label></td>
               <td>
                 <input
-                  id="efternavn"
+                  id="register-last-name"
                   name="efternavn"
                   type="text"
                   autoComplete="family-name"
                   onChange={handleCapitalization}
+                  disabled={isSubmitting}
                   required
                 />
               </td>
             </tr>
 
             <tr>
-              <td><label htmlFor="email">E-mail</label></td>
+              <td><label htmlFor="register-email">E-mail</label></td>
               <td>
                 <input
-                  id="email"
+                  id="register-email"
                   name="email"
                   type="email"
                   autoComplete="email"
+                  disabled={isSubmitting}
                   required
                   aria-invalid={Boolean(emailError)}
-                  aria-describedby={emailError ? 'register-email-error' : undefined}
-                  onChange={() => setEmailError('')}
+                  aria-describedby={emailError ? "register-email-error" : undefined}
+                  onChange={() => setEmailError("")}
                   onInvalid={(event) => {
                     event.preventDefault();
                     setEmailError(
                       event.currentTarget.validity.valueMissing
-                        ? 'Indtast din e-mailadresse.'
-                        : 'Ugyldig e-mailadresse. Husk @.'
+                        ? "Indtast din e-mailadresse."
+                        : "Ugyldig e-mailadresse. Husk @.",
                     );
                   }}
                 />
                 {emailError && (
-                  <span id="register-email-error" className={styles.fieldError} role="alert">
+                  <span
+                    id="register-email-error"
+                    className={styles.fieldError}
+                    role="alert"
+                  >
                     {emailError}
                   </span>
                 )}
@@ -146,20 +157,23 @@ export default function Register() {
             </tr>
 
             <tr>
-              <td><label htmlFor="password">Adgangskode</label></td>
+              <td><label htmlFor="register-password">Adgangskode</label></td>
               <td>
                 <div className={styles.passwordField}>
                   <input
-                    id="password"
+                    id="register-password"
                     name="password"
-                    type={showPassword ? 'text' : 'password'}
+                    type={showPassword ? "text" : "password"}
                     autoComplete="new-password"
+                    disabled={isSubmitting}
                     required
                   />
                   <button
                     type="button"
-                    aria-label={showPassword ? 'Skjul adgangskode' : 'Vis adgangskode'}
+                    aria-label={showPassword ? "Skjul adgangskode" : "Vis adgangskode"}
+                    aria-controls="register-password"
                     onClick={() => setShowPassword((visible) => !visible)}
+                    disabled={isSubmitting}
                   >
                     {showPassword
                       ? <FaEyeSlash aria-hidden="true" />
@@ -170,25 +184,30 @@ export default function Register() {
             </tr>
 
             <tr>
-              <td><label htmlFor="telefon">Telefon</label></td>
+              <td><label htmlFor="register-phone">Telefon</label></td>
               <td>
                 <input
-                  id="telefon"
+                  id="register-phone"
                   name="telefon"
                   type="tel"
                   autoComplete="tel"
                   inputMode="numeric"
                   pattern="[0-9]+"
+                  disabled={isSubmitting}
                   aria-invalid={Boolean(phoneError)}
-                  aria-describedby={phoneError ? 'register-phone-error' : undefined}
-                  onChange={() => setPhoneError('')}
+                  aria-describedby={phoneError ? "register-phone-error" : undefined}
+                  onChange={() => setPhoneError("")}
                   onInvalid={(event) => {
                     event.preventDefault();
-                    setPhoneError('Telefonnummeret må kun indeholde tal.');
+                    setPhoneError("Telefonnummeret må kun indeholde tal.");
                   }}
                 />
                 {phoneError && (
-                  <span id="register-phone-error" className={styles.fieldError} role="alert">
+                  <span
+                    id="register-phone-error"
+                    className={styles.fieldError}
+                    role="alert"
+                  >
                     {phoneError}
                   </span>
                 )}
@@ -196,24 +215,35 @@ export default function Register() {
             </tr>
 
             <tr>
-              <td><label htmlFor="adresse">Adresse</label></td>
+              <td><label htmlFor="register-address">Adresse</label></td>
               <td>
                 <input
-                  id="adresse"
+                  id="register-address"
                   name="adresse"
+                  type="text"
                   autoComplete="street-address"
                   onChange={handleCapitalization}
+                  disabled={isSubmitting}
                 />
               </td>
             </tr>
           </tbody>
         </table>
 
-        <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
-          {isSubmitting ? 'Opretter konto…' : 'Opret konto'}
+        <button
+          type="submit"
+          className={styles.submitButton}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Opretter konto…" : "Opret konto"}
         </button>
 
-        <p role="status">{message}</p>
+        <ErrorBanner errorMessage={message} />
+        {successMessage && (
+          <p className="alert alert-success mt-3 mb-0" role="status">
+            {successMessage}
+          </p>
+        )}
       </form>
     </main>
   );

@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
-import styles from './AdminTilbud.module.css';
-import facade from '../../apiFacade';
+import { useEffect, useState } from "react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import facade from "../../apiFacade";
+import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./AdminTilbud.module.css";
 
-const apiUrl = 'https://api.dhmalerogbyggeservice.dk/api';
+// URL til lokal test med JSON Server.
+// const jsonServerUrl = "http://localhost:4000";
 
 export default function AdminTilbud() {
   const { requestId } = useParams();
@@ -11,120 +13,142 @@ export default function AdminTilbud() {
 
   if (!token) return <Navigate to="/login" replace />;
 
+  if (!facade.getUserRoles().includes("ADMIN")) {
+    return <ErrorBanner errorMessage="Du har ikke adgang til denne side." />;
+  }
+
   return <OfferDetails key={requestId} requestId={requestId} token={token} />;
 }
 
 function OfferDetails({ requestId, token }) {
+  const requestEndpoint = `/workrequests/${encodeURIComponent(requestId)}`;
+
   const [request, setRequest] = useState(null);
   const [offer, setOffer] = useState(null);
-  const [loadError, setLoadError] = useState('');
-  const [saveError, setSaveError] = useState('');
+  const [loadError, setLoadError] = useState("");
+  const [saveError, setSaveError] = useState("");
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
-    const options = {
-      headers: { Authorization: `Bearer ${token}` },
-      signal: controller.signal,
-    };
+    const { signal } = controller;
+
+    setLoadError("");
+    setRequest(null);
+    setOffer(null);
 
     async function loadDetails() {
       try {
-        const [requestResponse, offersResponse] = await Promise.all([
-          fetch(`${apiUrl}/workrequests/${requestId}`, options),
-          fetch(`${apiUrl}/offers`, options),
-        ]);
-
-        if (!requestResponse.ok) {
-          throw new Error(`Anmodningen kunne ikke hentes (${requestResponse.status}).`);
-        }
-
-        if (!offersResponse.ok) {
-          throw new Error(`Tilbuddet kunne ikke hentes (${offersResponse.status}).`);
-        }
-
+        // Hent anmodningen og tilbuddene fra Java-backenden.
+        const options = { signal, jwt: token };
         const [requestData, offersData] = await Promise.all([
-          requestResponse.json(),
-          offersResponse.json(),
+          facade.fetchFromServer(requestEndpoint, options),
+          facade.fetchFromServer("/offers", options),
         ]);
 
-        if (controller.signal.aborted) return;
+        // Alternativ til lokal test med JSON Server.
+        // Kommentér Java-kaldene ovenfor ud, og brug koden herunder.
+        // const [requestResponse, offersResponse] = await Promise.all([
+        //   fetch(`${jsonServerUrl}${requestEndpoint}`, { signal }),
+        //   fetch(`${jsonServerUrl}/offers`, { signal }),
+        // ]);
+        // if (!requestResponse.ok || !offersResponse.ok) {
+        //   throw new Error("Anmodningen og tilbuddene kunne ikke hentes.");
+        // }
+        // const [requestData, offersData] = await Promise.all([
+        //   requestResponse.json(),
+        //   offersResponse.json(),
+        // ]);
+
+        if (signal.aborted) return;
 
         const requestOffers = offersData.filter(
-          (item) => String(item.workRequestId) === requestId
+          (item) => String(item.workRequestId) === requestId,
         );
         const accepted = requestOffers.find(
-          (item) => item.status === 'ACCEPTERET'
+          (item) => item.status === "ACCEPTERET",
         );
         const pending = requestOffers.find(
-          (item) => item.status === 'AFVENTER'
+          (item) => item.status === "AFVENTER",
         );
 
         setOffer(accepted ?? pending ?? null);
         setRequest(requestData);
-      } catch (error) {
-        if (!controller.signal.aborted) setLoadError(error.message);
+      } catch {
+        if (!signal.aborted) {
+          setLoadError("Anmodningen og tilbuddene kunne ikke hentes.");
+        }
       }
     }
 
     loadDetails();
     return () => controller.abort();
-  }, [requestId, token]);
+  }, [requestEndpoint, requestId, token]);
 
   const canSaveOffer =
     request &&
-    request.status !== 'ANNULLERET' &&
-    offer?.status !== 'ACCEPTERET';
+    request.status !== "ANNULLERET" &&
+    offer?.status !== "ACCEPTERET";
 
   async function saveOffer(event) {
     event.preventDefault();
     if (!canSaveOffer || saving) return;
 
     const fields = new FormData(event.currentTarget);
-    const pris = Number(fields.get('pris'));
+    const pris = Number(fields.get("pris"));
     const beskrivelse = offer
       ? offer.beskrivelse
-      : String(fields.get('beskrivelse') ?? '').trim();
+      : String(fields.get("beskrivelse") ?? "").trim();
 
     if (!Number.isFinite(pris) || pris <= 0) {
-      setSaveError('Angiv en gyldig pris.');
+      setSaveError("Angiv en gyldig pris.");
       return;
     }
 
     if (!offer && !beskrivelse) {
-      setSaveError('Skriv en beskrivelse.');
+      setSaveError("Skriv en beskrivelse.");
       return;
     }
 
+    const offerEndpoint = offer
+      ? `/offers/${encodeURIComponent(offer.id)}`
+      : "/offers";
+    const method = offer ? "PUT" : "POST";
+    const body = {
+      pris,
+      beskrivelse,
+      bemaerkninger: offer?.bemaerkninger ?? "",
+      ...(offer ? {} : { workRequestId: request.id }),
+    };
+
     setSaving(true);
-    setSaveError('');
+    setSaveError("");
 
     try {
-      const offerPath = offer ? `/offers/${offer.id}` : '/offers';
-      const response = await fetch(`${apiUrl}${offerPath}`, {
-        method: offer ? 'PUT' : 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          pris,
-          beskrivelse,
-          bemaerkninger: offer?.bemaerkninger ?? '',
-          ...(offer ? {} : { workRequestId: request.id }),
-        }),
+      // Gem tilbuddet i Java-backenden.
+      const savedOffer = await facade.fetchFromServer(offerEndpoint, {
+        method,
+        body,
+        jwt: token,
       });
 
-      if (!response.ok) {
-        throw new Error(`Tilbuddet kunne ikke gemmes (${response.status}).`);
-      }
+      // Alternativ til lokal test med JSON Server.
+      // Kommentér Java-kaldet ovenfor ud, og brug koden herunder.
+      // const response = await fetch(`${jsonServerUrl}${offerEndpoint}`, {
+      //   method: offer ? "PATCH" : "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify(offer ? body : { ...body, status: "AFVENTER" }),
+      // });
+      // if (!response.ok) {
+      //   throw new Error("Tilbuddet kunne ikke gemmes.");
+      // }
+      // const savedOffer = await response.json();
 
-      const savedOffer = await response.json();
       setOffer(savedOffer);
       setEditing(false);
-    } catch (error) {
-      setSaveError(error.message);
+    } catch {
+      setSaveError("Tilbuddet kunne ikke gemmes.");
     } finally {
       setSaving(false);
     }
@@ -134,13 +158,13 @@ function OfferDetails({ requestId, token }) {
     <main>
       <h1>Anmodning #{requestId}</h1>
 
-      {loadError && <p role="alert">{loadError}</p>}
+      <ErrorBanner errorMessage={loadError} />
       {!request && !loadError && <p>Henter anmodning og tilbud…</p>}
 
       {request && (
         <section className={styles.details}>
           <h2>Kundeoplysninger</h2>
-          <p>{request.userId == null ? 'Gæst' : 'Medlem'}</p>
+          <p>{request.userId == null ? "Gæst" : "Medlem"}</p>
           <p>{request.fornavn} {request.efternavn}</p>
           <p>E-mail: {request.email}</p>
           <p>Telefon: {request.telefon}</p>
@@ -148,9 +172,9 @@ function OfferDetails({ requestId, token }) {
 
           <h2>Opgavebeskrivelse</h2>
           {request.services?.length > 0 && (
-            <p>Valgte ydelser: {request.services.join(', ')}</p>
+            <p>Valgte ydelser: {request.services.join(", ")}</p>
           )}
-          <p style={{ whiteSpace: 'pre-wrap' }}>{request.beskrivelse}</p>
+          <p style={{ whiteSpace: "pre-wrap" }}>{request.beskrivelse}</p>
           <p>Status: {request.status}</p>
 
           <h2>Tilbud</h2>
@@ -160,20 +184,20 @@ function OfferDetails({ requestId, token }) {
             <article>
               <h3>
                 {offer.pris == null
-                  ? 'Pris ikke angivet'
-                  : `${Number(offer.pris).toLocaleString('da-DK')} kr.`}
-
-                {canSaveOffer && !editing && (
-                  <button
-                    type="button"
-                    className={styles.actionButton}
-                    aria-label="Rediger pris"
-                    onClick={() => setEditing(true)}
-                  >
-                    ✏️
-                  </button>
-                )}
+                  ? "Pris ikke angivet"
+                  : `${Number(offer.pris).toLocaleString("da-DK")} kr.`}
               </h3>
+
+              {canSaveOffer && !editing && (
+                <button
+                  type="button"
+                  className={styles.actionButton}
+                  onClick={() => setEditing(true)}
+                >
+                  Rediger pris
+                </button>
+              )}
+
               <p>Status: {offer.status}</p>
               <p>{offer.beskrivelse}</p>
               {offer.bemaerkninger && <p>{offer.bemaerkninger}</p>}
@@ -189,7 +213,8 @@ function OfferDetails({ requestId, token }) {
                   type="number"
                   min="0.01"
                   step="0.01"
-                  defaultValue={offer?.pris ?? ''}
+                  defaultValue={offer?.pris ?? ""}
+                  disabled={saving}
                   required
                 />
               </label>
@@ -197,23 +222,27 @@ function OfferDetails({ requestId, token }) {
               {!offer && (
                 <label>
                   Beskrivelse
-                  <textarea name="beskrivelse" required />
+                  <textarea name="beskrivelse" disabled={saving} required />
                 </label>
               )}
 
-              {saveError && <p role="alert">{saveError}</p>}
+              <ErrorBanner errorMessage={saveError} />
 
-              <button type="submit" className={styles.actionButton} disabled={saving}>
-                {saving ? 'Gemmer…' : offer ? 'Gem pris' : 'Opret tilbud'}
+              <button
+                type="submit"
+                className={styles.actionButton}
+                disabled={saving}
+              >
+                {saving ? "Gemmer…" : offer ? "Gem pris" : "Opret tilbud"}
               </button>
 
               {editing && (
                 <button
                   type="button"
-               className={`${styles.actionButton} ${styles.cancelButton}`}
+                  className={`${styles.actionButton} ${styles.cancelButton}`}
                   disabled={saving}
                   onClick={() => {
-                    setSaveError('');
+                    setSaveError("");
                     setEditing(false);
                   }}
                 >

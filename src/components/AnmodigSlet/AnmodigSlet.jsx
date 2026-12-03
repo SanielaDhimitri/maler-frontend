@@ -1,79 +1,113 @@
-import { useEffect, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import styles from './AnmodigSlet.module.css';
-import facade from '../../apiFacade';
+import { useEffect, useState } from "react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import facade from "../../apiFacade";
+import ApiError from "../../../errors/ApiError.jsx";
+import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./AnmodigSlet.module.css";
 
-const requestsPath = '/admin/anmodninger';
-const apiUrl = 'https://api.dhmalerogbyggeservice.dk/api';
+const requestsPath = "/admin/anmodninger";
+
+// URL til lokal test med JSON Server.
+// const jsonServerUrl = "http://localhost:4000";
 
 export default function AnmodigSlet() {
   const { requestId } = useParams();
+  const token = facade.getToken();
+
+  if (!token) return <Navigate to="/login" replace />;
+
+  if (!facade.getUserRoles().includes("ADMIN")) {
+    return <ErrorBanner errorMessage="Du har ikke adgang til denne side." />;
+  }
+
+  return <DeleteRequest key={requestId} requestId={requestId} token={token} />;
+}
+
+function DeleteRequest({ requestId, token }) {
   const navigate = useNavigate();
-const token = facade.getToken();
-  const requestUrl = `${apiUrl}/workrequests/${encodeURIComponent(requestId)}`;
+  const requestEndpoint = `/workrequests/${encodeURIComponent(requestId)}`;
 
   const [request, setRequest] = useState(null);
-  const [loadError, setLoadError] = useState('');
-  const [deleteError, setDeleteError] = useState('');
+  const [loadError, setLoadError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (!token) return;
-
     const controller = new AbortController();
+    const { signal } = controller;
+
     setRequest(null);
-    setLoadError('');
-    setDeleteError('');
+    setLoadError("");
+    setDeleteError("");
 
     async function loadRequest() {
       try {
-        const response = await fetch(requestUrl, {
-          headers: { Authorization: `Bearer ${token}` },
-          signal: controller.signal,
+        // Hent anmodningen fra Java-backenden.
+        const data = await facade.fetchFromServer(requestEndpoint, {
+          signal,
+          jwt: token,
         });
 
-        if (!response.ok) {
-          throw new Error(`Anmodningen kunne ikke hentes (${response.status}).`);
+        // Alternativ til lokal test med JSON Server.
+        // Kommentér Java-kaldet ovenfor ud, og brug koden herunder.
+        // const response = await fetch(`${jsonServerUrl}${requestEndpoint}`, {
+        //   signal,
+        // });
+        // if (!response.ok) {
+        //   throw new Error("Anmodningen kunne ikke hentes.");
+        // }
+        // const data = await response.json();
+
+        if (signal.aborted) return;
+
+        if (String(data?.id) !== requestId) {
+          setLoadError("Anmodningen kunne ikke hentes.");
+          return;
         }
 
-        const data = await response.json();
-        if (!controller.signal.aborted) setRequest(data);
-      } catch (error) {
-        if (!controller.signal.aborted) setLoadError(error.message);
+        setRequest(data);
+      } catch {
+        if (!signal.aborted) {
+          setLoadError("Anmodningen kunne ikke hentes.");
+        }
       }
     }
 
     loadRequest();
     return () => controller.abort();
-  }, [requestUrl, token]);
+  }, [requestEndpoint, requestId, token]);
 
-  if (!token) return <Navigate to="/login" replace />;
-
-  const canDelete = request && String(request.id) === requestId && !deleting;
+  const canDelete = String(request?.id) === requestId && !deleting;
 
   async function handleDelete() {
     if (!canDelete) return;
 
     setDeleting(true);
-    setDeleteError('');
+    setDeleteError("");
 
     try {
-      const response = await fetch(requestUrl, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
+      // Slet anmodningen i Java-backenden.
+      await facade.fetchFromServer(requestEndpoint, {
+        method: "DELETE",
+        jwt: token,
       });
 
-      if (response.status === 409) {
-        throw new Error('Anmodningen har tilbud og kan ikke slettes.');
-      }
-
-      if (!response.ok) {
-        throw new Error(`Anmodningen kunne ikke slettes (${response.status}).`);
-      }
+      // Alternativ til lokal test med JSON Server.
+      // Kommentér Java-kaldet ovenfor ud, og brug koden herunder.
+      // const response = await fetch(`${jsonServerUrl}${requestEndpoint}`, {
+      //   method: "DELETE",
+      // });
+      // if (!response.ok) {
+      //   throw new Error("Anmodningen kunne ikke slettes.");
+      // }
 
       navigate(requestsPath, { replace: true });
     } catch (error) {
-      setDeleteError(error.message);
+      if (error instanceof ApiError && error.status === 409) {
+        setDeleteError("Anmodningen har tilbud og kan ikke slettes.");
+      } else {
+        setDeleteError("Anmodningen kunne ikke slettes.");
+      }
     } finally {
       setDeleting(false);
     }
@@ -83,52 +117,52 @@ const token = facade.getToken();
     <main className={styles.card}>
       <h1>Slet anmodning #{requestId}</h1>
 
-      {loadError && <p className={styles.error} role="alert">{loadError}</p>}
-      {!request && !loadError && <p>Henter anmodning…</p>}
+      <ErrorBanner errorMessage={loadError} />
+      {!request && !loadError && <p role="status">Henter anmodning…</p>}
 
-      {request && String(request.id) === requestId && (
+      {request && (
         <>
           <p>Er du sikker på, at du vil slette denne anmodning?</p>
 
-      <div className={styles.requestPreview}>
-  <div className={styles.previewHeader}>
-    <span className={styles.requestNumber}>#{request.id}</span>
-    <span className={styles.status} data-status={request.status}>
-      {request.status}
-    </span>
-  </div>
+          <div className={styles.requestPreview}>
+            <div className={styles.previewHeader}>
+              <span className={styles.requestNumber}>#{request.id}</span>
+              <span className={styles.status} data-status={request.status}>
+                {request.status}
+              </span>
+            </div>
 
-  <h2>{request.beskrivelse || 'Ingen beskrivelse'}</h2>
+            <h2>{request.beskrivelse || "Ingen beskrivelse"}</h2>
 
-  <dl className={styles.requestInfo}>
-    <div>
-      <dt>Kunde</dt>
-      <dd>{request.fornavn} {request.efternavn}</dd>
-    </div>
+            <dl className={styles.requestInfo}>
+              <div>
+                <dt>Kunde</dt>
+                <dd>{request.fornavn} {request.efternavn}</dd>
+              </div>
 
-    <div>
-      <dt>Kundetype</dt>
-      <dd>{request.userId == null ? 'Gæst' : 'Medlem'}</dd>
-    </div>
+              <div>
+                <dt>Kundetype</dt>
+                <dd>{request.userId == null ? "Gæst" : "Medlem"}</dd>
+              </div>
 
-    <div>
-      <dt>Adresse</dt>
-      <dd>{request.adresse || 'Ikke angivet'}</dd>
-    </div>
-  </dl>
-</div>
+              <div>
+                <dt>Adresse</dt>
+                <dd>{request.adresse || "Ikke angivet"}</dd>
+              </div>
+            </dl>
+          </div>
 
           <p>Anmodningen slettes permanent.</p>
         </>
       )}
 
-      {deleteError && <p className={styles.error} role="alert">{deleteError}</p>}
+      <ErrorBanner errorMessage={deleteError} />
 
       <div className={styles.actions}>
         {!deleting && <Link to={requestsPath}>← Annuller</Link>}
 
         <button type="button" onClick={handleDelete} disabled={!canDelete}>
-          {deleting ? 'Sletter…' : 'Slet permanent'}
+          {deleting ? "Sletter…" : "Slet permanent"}
         </button>
       </div>
     </main>

@@ -45,7 +45,6 @@
   padding: 0.75rem;
   text-align: left;
   vertical-align: top;
-  overflow-wrap: anywhere;
 }
 
 .member th {
@@ -55,46 +54,28 @@
 
 .member td {
   border-bottom: 1px solid #e3e9e3;
+  overflow-wrap: anywhere;
 }
 
 .member tbody tr:nth-child(even) {
   background: #f7f9f6;
 }
 
-.member td:nth-child(2),
-.member summary {
+/* Hold datoen på én linje. */
+.member th:nth-child(2),
+.member td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.member td:nth-child(2) {
   color: #304638;
   font-weight: 600;
 }
 
-.member details + details {
-  margin-top: 0.4rem;
-}
-
-@media (max-width: 480px) {
-  .member th,
-  .member td {
-    padding: 0.5rem 0.35rem;
-    font-size: 0.875rem;
-  }
-}
-
-.status[data-status='AFVENTER'] {
-  background: #fef3c7; /* Gul */
-  color: #78350f;
-}
-
-.status[data-status='ACCEPTERET'] {
-  background: #ccfbf1; /* Grøn */
-  color: #115e59;
-}
-
-.status[data-status='ANNULLERET'] {
-  background: #e5e7eb; /* Grå */
-  color: #374151;
-}
 .offerButton {
   display: inline-block;
+  max-width: 100%;
+  margin: 0 0.35rem 0.35rem 0;
   padding: 0.45rem 0.75rem;
   border-radius: 8px;
   background: #e8efe5;
@@ -105,14 +86,36 @@
 
 .offerButton:hover {
   background: #d7e5d4;
+  color: #304638;
 }
+
+.status {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  background: #e5e7eb;
+  color: #374151;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status[data-status="AFVENTER"] {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.status[data-status="ACCEPTERET"] {
+  background: #ccfbf1;
+  color: #115e59;
+}
+
 .requestAction {
   display: flex;
   justify-content: center;
   margin: 1.25rem 0 2rem;
 }
 
-.requestAction .requestButton {
+.requestButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -129,45 +132,41 @@
   text-decoration: none;
 }
 
-.requestAction .requestButton:hover {
+.requestButton:hover {
   background: #dcebdd;
   color: #25382b;
 }
-.requestAction .requestButton:focus-visible {
-  outline: 2px solid #344638;
-  outline-offset: 4px;
-}
+
 .editButton {
   display: inline-block;
-  background: #e8e5dc; /* Lys beige */
-  color: #26352c;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.375rem;
   border: 1px solid #c9c7bd;
-  padding: 12px 22px;
   border-radius: 10px;
-  font-size: 16px;
+  background: #e8e5dc;
+  color: #26352c;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  margin-top: 12px;
-  transition: background 0.2s;
+  transition: background-color 0.2s;
 }
 
 .editButton:hover {
-  background: #d8d5ca; /* Lidt mørkere beige */
+  background: #d8d5ca;
   color: #26352c;
 }
 
-/* Holder status på én linje */
-.status {
-  display: inline-block;
-  white-space: nowrap;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-weight: 600;
+.offerButton:focus-visible,
+.requestButton:focus-visible,
+.editButton:focus-visible {
+  outline: 2px solid #344638;
+  outline-offset: 4px;
 }
 
-/* Giver statuskolonnen nok plads */
-.member th:nth-child(2),
-.member td:nth-child(2) {
-  min-width: 150px;
-  white-space: nowrap;
+@media (max-width: 480px) {
+  .member th,
+  .member td {
+    padding: 0.5rem 0.35rem;
+    font-size: 0.875rem;
+  }
 }
