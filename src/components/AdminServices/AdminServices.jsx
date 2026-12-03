@@ -1,16 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
-import facade, { fetchFromServer } from '../../apiFacade';
-import styles from './AdminServices.module.css';
+import { useEffect, useRef, useState } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import facade from "../../apiFacade";
+import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./AdminServices.module.css";
+
+const servicesEndpoint = "/services";
+
+// URL til lokal test med JSON Server.
+// const servicesUrl = "http://localhost:4000/services";
 
 export default function AdminServices() {
   const navigate = useNavigate();
   const token = facade.getToken();
-  const isAdmin = Boolean(token) && facade.getUserRoles().includes('ADMIN');
+  const isAdmin = Boolean(token) && facade.getUserRoles().includes("ADMIN");
 
   const [services, setServices] = useState(null);
-  const [loadError, setLoadError] = useState('');
-  const [actionError, setActionError] = useState('');
+  const [loadError, setLoadError] = useState("");
+  const [actionError, setActionError] = useState("");
   const [editor, setEditor] = useState(null);
   const [busy, setBusy] = useState(false);
   const [reloadCount, setReloadCount] = useState(0);
@@ -21,8 +27,8 @@ export default function AdminServices() {
   useEffect(() => {
     if (isEditorOpen) {
       editorFormRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
+        behavior: "smooth",
+        block: "start",
       });
     }
   }, [isEditorOpen]);
@@ -31,19 +37,32 @@ export default function AdminServices() {
     if (!isAdmin) return;
 
     const controller = new AbortController();
-    setLoadError('');
+    const { signal } = controller;
+
+    setLoadError("");
 
     async function loadServices() {
       try {
-        const data = await fetchFromServer('/services', {
+        // Hent ydelser fra Java-backenden.
+        const data = await facade.fetchFromServer(servicesEndpoint, {
           includeAuth: false,
-          signal: controller.signal,
+          signal,
         });
 
-        if (!controller.signal.aborted) setServices(data);
+        // Alternativ til lokal test med JSON Server.
+        // Kommentér kaldet ovenfor ud, og brug koden herunder.
+        // const response = await fetch(servicesUrl, { signal });
+        // if (!response.ok) {
+        //   throw new Error("Ydelserne kunne ikke hentes.");
+        // }
+        // const data = await response.json();
+
+        if (!signal.aborted) {
+          setServices(data);
+        }
       } catch {
-        if (!controller.signal.aborted) {
-          setLoadError('Ydelserne kunne ikke hentes.');
+        if (!signal.aborted) {
+          setLoadError("Ydelserne kunne ikke hentes.");
         }
       }
     }
@@ -53,44 +72,59 @@ export default function AdminServices() {
   }, [isAdmin, reloadCount]);
 
   function openEditor(service) {
-    setActionError('');
-    setEditor(service ?? { id: null, navn: '', beskrivelse: '' });
+    setActionError("");
+    setEditor(service ?? { id: null, navn: "", beskrivelse: "" });
   }
 
   function closeEditor() {
     setEditor(null);
-    setActionError('');
+    setActionError("");
   }
 
   async function saveService(event) {
     event.preventDefault();
     if (!isAdmin || busy || !editor) return;
 
-    const navn = (editor.navn ?? '').trim();
-    const beskrivelse = (editor.beskrivelse ?? '').trim();
+    const navn = (editor.navn ?? "").trim();
+    const beskrivelse = (editor.beskrivelse ?? "").trim();
 
     if (!navn) {
-      setActionError('Indtast et navn på ydelsen.');
+      setActionError("Indtast et navn på ydelsen.");
       return;
     }
 
     const editing = editor.id != null;
+    const endpoint = editing
+      ? `${servicesEndpoint}/${encodeURIComponent(editor.id)}`
+      : servicesEndpoint;
+    const method = editing ? "PUT" : "POST";
+    const body = { navn, beskrivelse };
+
     setBusy(true);
-    setActionError('');
+    setActionError("");
 
     try {
-      await fetchFromServer(
-        editing ? `/services/${encodeURIComponent(editor.id)}` : '/services',
-        {
-          method: editing ? 'PUT' : 'POST',
-          body: { navn, beskrivelse },
-        }
-      );
+      // Gem ydelsen i Java-backenden med administratorens token.
+      await facade.fetchFromServer(endpoint, { method, body });
+
+      // Alternativ til lokal test med JSON Server.
+      // Kommentér kaldet ovenfor ud, og brug koden herunder.
+      // const url = editing
+      //   ? `${servicesUrl}/${encodeURIComponent(editor.id)}`
+      //   : servicesUrl;
+      // const response = await fetch(url, {
+      //   method,
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify(body),
+      // });
+      // if (!response.ok) {
+      //   throw new Error("Ydelsen kunne ikke gemmes.");
+      // }
 
       closeEditor();
       setReloadCount((count) => count + 1);
-    } catch (error) {
-      setActionError(error.message || 'Ydelsen kunne ikke gemmes.');
+    } catch {
+      setActionError("Ydelsen kunne ikke gemmes.");
     } finally {
       setBusy(false);
     }
@@ -99,7 +133,7 @@ export default function AdminServices() {
   if (!token) return <Navigate to="/login" replace />;
 
   if (!isAdmin) {
-    return <p role="alert">Du har ikke adgang til denne side.</p>;
+    return <ErrorBanner errorMessage="Du har ikke adgang til denne side." />;
   }
 
   return (
@@ -121,13 +155,13 @@ export default function AdminServices() {
 
       {editor && (
         <form ref={editorFormRef} onSubmit={saveService}>
-          <h2>{editor.id == null ? 'Ny ydelse' : 'Rediger ydelse'}</h2>
+          <h2>{editor.id == null ? "Ny ydelse" : "Rediger ydelse"}</h2>
 
           <label>
             Navn
             <input
               required
-              value={editor.navn ?? ''}
+              value={editor.navn ?? ""}
               disabled={busy}
               onChange={(event) =>
                 setEditor({ ...editor, navn: event.target.value })
@@ -138,7 +172,7 @@ export default function AdminServices() {
           <label>
             Beskrivelse
             <textarea
-              value={editor.beskrivelse ?? ''}
+              value={editor.beskrivelse ?? ""}
               disabled={busy}
               onChange={(event) =>
                 setEditor({ ...editor, beskrivelse: event.target.value })
@@ -146,10 +180,10 @@ export default function AdminServices() {
             />
           </label>
 
-          {actionError && <p role="alert">{actionError}</p>}
+          <ErrorBanner errorMessage={actionError} />
 
           <button type="submit" disabled={busy}>
-            {busy ? 'Gemmer…' : 'Gem'}
+            {busy ? "Gemmer…" : "Gem"}
           </button>
           <button type="button" disabled={busy} onClick={closeEditor}>
             Annuller
@@ -157,7 +191,7 @@ export default function AdminServices() {
         </form>
       )}
 
-      {loadError && <p role="alert">{loadError}</p>}
+      <ErrorBanner errorMessage={loadError} />
       {!loadError && services === null && <p>Henter ydelser…</p>}
       {services?.length === 0 && <p>Der er ingen ydelser endnu.</p>}
 
@@ -165,14 +199,16 @@ export default function AdminServices() {
         <table className={styles.table}>
           <thead>
             <tr>
+              <th scope="col">Nr.</th>
               <th scope="col">Ydelse</th>
               <th scope="col">Beskrivelse</th>
               <th scope="col">Handling</th>
             </tr>
           </thead>
           <tbody>
-            {services.map((service) => (
+            {services.map((service, index) => (
               <tr key={service.id}>
+                <td>{index + 1}</td>
                 <td>{service.navn}</td>
                 <td>{service.beskrivelse}</td>
                 <td>

@@ -1,30 +1,42 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { fetchFromServer } from '../../apiFacade';
-import styles from './Services.module.css';
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { fetchFromServer } from "../../apiFacade";
+import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./Services.module.css";
 
 export default function Services() {
-  const [services, setServices] = useState(null);
-  const [error, setError] = useState('');
   const navigate = useNavigate();
-  
+  const [services, setServices] = useState(null);
+  const [error, setError] = useState("");
+
   useEffect(() => {
     const controller = new AbortController();
+    const { signal } = controller;
 
     async function loadServices() {
       try {
-        const data = await fetchFromServer('/services', {
+        // Hent de offentlige ydelser fra Java-backenden.
+        const data = await fetchFromServer("/services", {
           includeAuth: false,
-          signal: controller.signal,
+          signal,
         });
 
-        if (!controller.signal.aborted) {
+        // Alternativ til lokal test med JSON Server.
+        // Kommentér Java-kaldet ovenfor ud, og brug koden herunder.
+        // const response = await fetch("http://localhost:4000/services", {
+        //   signal,
+        // });
+        // if (!response.ok) {
+        //   throw new Error(`HTTP ${response.status}`);
+        // }
+        // const data = await response.json();
+
+        if (!signal.aborted) {
           setServices(data);
         }
       } catch {
-        if (!controller.signal.aborted) {
-          setError('Ydelserne kunne ikke hentes.');
+        if (!signal.aborted) {
+          setError("Ydelserne kunne ikke hentes.");
         }
       }
     }
@@ -34,44 +46,49 @@ export default function Services() {
   }, []);
 
   return (
-      <section className={styles.section}>
-          <div className={styles.offerContainer}>
-            <button
-              type="button"
-              className={styles.offerButton}
-              onClick={() => navigate("/tilbud")}
-            >
-              Få et tilbud →
-            </button>
-          </div>
-  
+    <section className={styles.section}>
+      <div className={styles.offerContainer}>
+        <button
+          type="button"
+          className={styles.offerButton}
+          onClick={() => navigate("/tilbud")}
+        >
+          Få et tilbud →
+        </button>
+      </div>
+
       <Link className={styles.backLink} to="/">
         ← Tilbage til forsiden
       </Link>
 
       <h1>Vores ydelser</h1>
 
-      {error && <p role="alert">{error}</p>}
-      {!error && services === null && <p>Henter ydelser…</p>}
+      <ErrorBanner errorMessage={error} />
+
+      {services === null && !error && <p role="status">Henter ydelser…</p>}
       {services?.length === 0 && <p>Der er ingen ydelser endnu.</p>}
 
       {services?.length > 0 && (
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th scope="col">Ydelse</th>
-              <th scope="col">Beskrivelse</th>
-            </tr>
-          </thead>
-          <tbody>
-            {services.map((service) => (
-              <tr key={service.id}>
-                <td>{service.navn}</td>
-                <td>{service.beskrivelse}</td>
+        <div className="table-responsive">
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col">Nr.</th>
+                <th scope="col">Ydelse</th>
+                <th scope="col">Beskrivelse</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {services.map((service, index) => (
+                <tr key={service.id}>
+                  <td>{index + 1}</td>
+                  <td>{service.navn}</td>
+                  <td>{service.beskrivelse}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );

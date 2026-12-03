@@ -1,5 +1,8 @@
-const BASE_URL = "https://api.dhmalerogbyggeservice.dk/api";
+import ApiError from "../errors/ApiError.jsx";
+export const BASE_URL = "https://api.dhmalerogbyggeservice.dk/api";
 const TOKEN_KEY = "jwtToken";
+
+
 
 // Gemmer JWT-token efter login.
 function saveJwtToken(jwt) {
@@ -54,9 +57,12 @@ export async function login(credentials) {
     body: JSON.stringify(credentials),
   });
 
-  if (!response.ok) {
-    throw new Error(`Login mislykkedes (${response.status}).`);
-  }
+if (!response.ok) {
+  throw new ApiError(
+    response.status,
+    `Login mislykkedes (${response.status}).`,
+  );
+}
 
   const data = await response.json();
   const jwt = data?.token ?? data?.jwt ?? data?.accessToken;
@@ -110,10 +116,14 @@ export async function fetchFromServer(endpoint, options = {}) {
   const path = endpoint.replace(/^\/+/, "");
   const response = await fetch(`${BASE_URL}/${path}`, requestOptions);
 
-  if (!response.ok) {
-    const message = await response.text();
-    throw new Error(message || `API-kald mislykkedes (${response.status}).`);
-  }
+if (!response.ok) {
+  const message = await response.text();
+
+  throw new ApiError(
+    response.status,
+    message || `API-kald mislykkedes (${response.status}).`,
+  );
+}
 
   if (response.status === 204) return null;
 
@@ -122,6 +132,7 @@ export async function fetchFromServer(endpoint, options = {}) {
     ? response.json()
     : response.text();
 }
+
 export default {
   login: (email, password) => login({ email, password }),
   fetchData: (endpoint, signal) => fetchFromServer(endpoint, { signal }),

@@ -1,111 +1,127 @@
-import { useState } from 'react';
-import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
-import styles from './UsersTilbud.module.css';
-import facade from '../../apiFacade';
+import { useState } from "react";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import facade from "../../apiFacade";
+import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./UsersTilbud.module.css";
 
-const apiUrl = 'https://api.dhmalerogbyggeservice.dk/api';
+const memberPath = "/medlem";
+
+const statusLabels = {
+  AFVENTER: "Afventer dit svar",
+  ACCEPTERET: "Tilbud accepteret",
+  ANNULLERET: "Tilbud afvist",
+};
 
 export default function UsersTilbud() {
   const { offerId } = useParams();
   const { state } = useLocation();
-const token = facade.getToken();
+  const token = facade.getToken();
   const offer = state?.offer;
-
-  const [saving, setSaving] = useState(false);
-  const [decision, setDecision] = useState('');
-  const [error, setError] = useState('');
 
   if (!token) return <Navigate to="/login" replace />;
 
   if (!offer || String(offer.id) !== offerId) {
     return (
-      <main>
+      <main className={styles.card}>
         <h1>Tilbud</h1>
         <p>Åbn tilbuddet fra Min side.</p>
-        <Link to="/medlem">← Tilbage til Min side</Link>
+        <Link to={memberPath}>← Tilbage til Min side</Link>
       </main>
     );
   }
 
+  return <OfferDetails key={offerId} offer={offer} token={token} />;
+}
+
+function OfferDetails({ offer, token }) {
+  const [saving, setSaving] = useState(false);
+  const [decision, setDecision] = useState("");
+  const [error, setError] = useState("");
+
+  const status = decision || offer.status;
+  const canAnswer = status === "AFVENTER";
+
   async function answerOffer(action) {
-    if (saving || decision || offer.status !== 'AFVENTER') return;
+    if (saving || !canAnswer) return;
 
     setSaving(true);
-    setError('');
+    setError("");
 
     try {
-      const response = await fetch(`${apiUrl}/offers/${offerId}/${action}`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      // Gem medlemmets svar i Java-backenden.
+      await facade.fetchFromServer(
+        `/offers/${encodeURIComponent(offer.id)}/${action}`,
+        {
+          method: "POST",
+          jwt: token,
+        },
+      );
 
-      if (!response.ok) {
-        setError(`Svaret kunne ikke gemmes (${response.status}).`);
-        return;
-      }
-
-      setDecision(action === 'accept' ? 'Tilbud accepteret' : 'Tilbud afvist');
-    } catch {
-      setError('Der kunne ikke oprettes forbindelse. Prøv igen.');
+      setDecision(action === "accept" ? "ACCEPTERET" : "ANNULLERET");
+    } catch (error) {
+      setError(
+        error?.status
+          ? `Svaret kunne ikke gemmes (${error.status}).`
+          : "Der kunne ikke oprettes forbindelse. Prøv igen.",
+      );
     } finally {
       setSaving(false);
     }
   }
 
- return (
-  <main className={styles.card}>
-    <h1>Dit tilbud</h1>
+  return (
+    <main className={styles.card}>
+      <h1>Dit tilbud</h1>
 
-    <p className={styles.price}>
-      <strong>
-        {offer.pris == null
-          ? 'Pris ikke angivet'
-          : `${Number(offer.pris).toLocaleString('da-DK')} kr. ekskl. moms`}
-      </strong>
-    </p>
+      <p className={styles.price}>
+        <strong>
+          {offer.pris == null
+            ? "Pris ikke angivet"
+            : `${Number(offer.pris).toLocaleString("da-DK")} kr. ekskl. moms`}
+        </strong>
+      </p>
 
-    {offer.beskrivelse && (
-      <>
-        <h2>Beskrivelse</h2>
-        <p>{offer.beskrivelse}</p>
-      </>
-    )}
-    {offer.bemaerkninger && <p>{offer.bemaerkninger}</p>}
+      {offer.beskrivelse && (
+        <>
+          <h2>Beskrivelse</h2>
+          <p>{offer.beskrivelse}</p>
+        </>
+      )}
 
-    <p
-      className={styles.status}
-      data-status={
-        decision === 'Tilbud afvist'
-          ? 'ANNULLERET'
-          : decision === 'Tilbud accepteret'
-            ? 'ACCEPTERET'
-            : offer.status
-      }
-      role="status"
-    >
-      {decision || (offer.status === 'AFVENTER' ? 'Afventer dit svar' : offer.status)}
-    </p>
+      {offer.bemaerkninger && <p>{offer.bemaerkninger}</p>}
 
-    {error && <p role="alert">{error}</p>}
+      <p className={styles.status} data-status={status} role="status">
+        {statusLabels[status] ?? status}
+      </p>
 
-    {offer.status === 'AFVENTER' && !decision && (
-      <div className={styles.actions}>
-        <button type="button" disabled={saving} onClick={() => answerOffer('accept')}>
-          Acceptér tilbud
-        </button>
-        <button
-          type="button"
-          className={styles.reject}
-          disabled={saving}
-          onClick={() => answerOffer('reject')}
-        >
-          Afvis tilbud
-        </button>
-      </div>
-    )}
+      <ErrorBanner errorMessage={error} />
 
-    <p>
-      <Link to="/medlem">← Tilbage til Min side</Link>
-    </p>
-  </main>
-);}
+      {canAnswer && (
+        <div className={styles.actions}>
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => answerOffer("accept")}
+          >
+            Acceptér tilbud
+          </button>
+
+          <button
+            type="button"
+            className={styles.reject}
+            disabled={saving}
+            onClick={() => answerOffer("reject")}
+          >
+            Afvis tilbud
+          </button>
+
+          {saving && <p className="mb-0" role="status">Gemmer svar…</p>}
+        </div>
+      )}
+
+      <p>
+        <Link to={memberPath}>← Tilbage til Min side</Link>
+      </p>
+    </main>
+  );
+}

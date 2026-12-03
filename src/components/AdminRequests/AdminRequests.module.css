@@ -1,7 +1,20 @@
 .tableArea,
-.pageActions {
+.pageActions,
+:global(#anmodninger-top) > h1,
+:global(#anmodninger-top) > p,
+:global(#anmodninger-top) > :global(.alert) {
+  box-sizing: border-box;
   width: min(1120px, calc(100% - 2rem));
   margin: 1.25rem auto;
+}
+
+:global(#anmodninger-top) {
+  scroll-margin-top: 7rem;
+}
+
+:global(#anmodninger-top) > h1 {
+  color: #26352c;
+  text-align: center;
 }
 
 .tableArea {
@@ -22,6 +35,7 @@
 .tableArea th,
 .tableArea td {
   padding: 0.8rem 1rem;
+  vertical-align: middle;
 }
 
 .tableArea thead {
@@ -29,12 +43,15 @@
   color: #fff;
 }
 
-.tableArea th {
+.tableArea th,
+.tableArea td:first-child,
+.tableArea td:nth-child(4) {
   white-space: nowrap;
 }
 
 .tableArea td {
   border-bottom: 1px solid #e1e7df;
+  overflow-wrap: anywhere;
 }
 
 .tableArea tbody tr:nth-child(even) {
@@ -57,9 +74,9 @@
 
 .actionButton {
   display: inline-flex;
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
   min-height: 44px;
   padding: 0.5rem 0.8rem;
   border: 1px solid #c8d6c6;
@@ -70,11 +87,16 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  cursor: pointer;
 }
 
-.actionButton:hover:not(:disabled) {
+.actionButton:hover {
   background: #d7e5d4;
+  color: #2d4534;
+}
+
+.actionButton:focus-visible {
+  outline: 2px solid #344638;
+  outline-offset: 2px;
 }
 
 .deleteButton {
@@ -87,47 +109,38 @@
   background: #fbe0dc;
   color: #8a302b;
 }
-.actionButton:focus-visible {
-  outline: 2px solid #344638;
-  outline-offset: 3px;
-}
 
-.actionButton:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-.tableArea .offerStatus[data-offer-label='Mangler tilbud'] {
+.offerStatus[data-offer-label="Mangler tilbud"] {
+  border-color: #d7dce2;
   background: #edf0f3;
   color: #414d59;
-  border-color: #d7dce2;
 }
 
-.tableArea .offerStatus[data-offer-label='Afventer svar'],
-.requestStatus[data-status='AFVENTER'] {
+.offerStatus[data-offer-label="Afventer svar"] {
+  border-color: #ead391;
   background: #fff0c9;
   color: #654500;
-  border-color: #ead391;
 }
 
-.tableArea .offerStatus[data-offer-label='Tilbud accepteret'],
-.requestStatus[data-status='GODKENDT'] {
+.offerStatus[data-offer-label="Tilbud accepteret"] {
+  border-color: #b6d9c0;
   background: #dcf2e3;
   color: #205b35;
-  border-color: #b6d9c0;
 }
 
-.tableArea .offerStatus[data-offer-label='Tilbud annulleret'],
-.requestStatus[data-status='ANNULLERET'],
-.requestStatus[data-status='AFVIST'] {
+.offerStatus[data-offer-label="Tilbud annulleret"] {
+  border-color: #ebc2bd;
   background: #fbe4e0;
   color: #8a302b;
-  border-color: #ebc2bd;
 }
 
-.requestStatus {
-  display: inline-block;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  font-weight: 600;
-  white-space: nowrap;
+.tableArea .offerStatus:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .tableArea th,
+  .tableArea td {
+    padding: 0.65rem 0.75rem;
+  }
 }

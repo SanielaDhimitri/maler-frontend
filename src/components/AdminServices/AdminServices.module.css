@@ -1,5 +1,5 @@
-
 .adminPage {
+  box-sizing: border-box;
   max-width: 1100px;
   margin: 0 auto;
   padding: 2rem 1rem 3rem;
@@ -14,10 +14,10 @@
 .backLink,
 .adminPage button {
   display: inline-flex;
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  box-sizing: border-box;
   padding: 0.6rem 1rem;
   border: 1px solid #b8cdbb;
   border-radius: 8px;
@@ -25,6 +25,7 @@
   color: #26352c;
   font: inherit;
   font-weight: 600;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
@@ -36,7 +37,7 @@
 }
 
 .adminPage .offerButton,
-.adminPage form button[type='submit'] {
+.adminPage form button[type="submit"] {
   border-color: #304638;
   background: #304638;
   color: #fff;
@@ -69,6 +70,7 @@
 .adminPage textarea {
   box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   padding: 0.7rem 0.85rem;
   border: 1px solid #aebfaf;
   border-radius: 8px;
@@ -82,6 +84,10 @@
   resize: vertical;
 }
 
+.adminPage :global(.alert) {
+  overflow-wrap: anywhere;
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -92,6 +98,7 @@
 .table td {
   padding: 0.85rem 1rem;
   border: 1px solid #c5d6c6;
+  vertical-align: top;
   overflow-wrap: anywhere;
 }
 
@@ -106,6 +113,17 @@
 
 .table tbody tr:nth-child(even) td {
   background: #edf4ed;
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.table th:last-child,
+.table td:last-child {
+  white-space: nowrap;
 }
 
 .table button,
@@ -124,6 +142,10 @@
   filter: brightness(0.94);
 }
 
+.backLink:hover {
+  color: #26352c;
+}
+
 .adminPage :focus-visible {
   outline: 2px solid #304638;
   outline-offset: 3px;
@@ -134,13 +156,21 @@
   cursor: not-allowed;
 }
 
-.adminPage [role='alert'] {
-  color: #b91c1c;
-}
-
 @media (max-width: 600px) {
   .table th,
   .table td {
-    padding: 0.6rem;
+    padding: 0.6rem 0.4rem;
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    white-space: normal;
+  }
+
+  .table button {
+    display: flex;
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: 0.5rem;
   }
 }

@@ -1,4 +1,5 @@
 .page {
+  box-sizing: border-box;
   max-width: 1050px;
   margin: 0 auto;
   padding: 2rem 1rem 3rem;
@@ -10,18 +11,59 @@
   text-align: center;
 }
 
-.backLink {
-  display: inline-block;
-  padding: 0.6rem 1rem;
-  border: 1px solid #d3dfd2;
+.backLink,
+.editButton,
+.deleteButton {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid #b8cdbb;
   border-radius: 8px;
   background: #dce8de;
   color: #26352c;
+  font: inherit;
+  font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.backLink:hover {
+.backLink {
+  padding: 0.6rem 1rem;
+}
+
+.editButton,
+.deleteButton {
+  padding: 0.45rem 0.75rem;
+}
+
+.backLink:hover,
+.editButton:hover {
   background: #cbdccc;
+  color: #26352c;
+}
+
+.deleteButton {
+  border-color: #a53629;
+  background: #fff5f3;
+  color: #922b21;
+}
+
+.deleteButton:hover {
+  background: #922b21;
+  color: #fff;
+}
+
+.backLink:focus-visible,
+.editButton:focus-visible,
+.deleteButton:focus-visible {
+  outline: 2px solid #304638;
+  outline-offset: 3px;
+}
+
+.page > :global(.alert) {
+  overflow-wrap: anywhere;
 }
 
 .tableArea {
@@ -39,11 +81,13 @@
 .table th,
 .table td {
   padding: 0.85rem 1rem;
+  vertical-align: middle;
 }
 
 .table th {
   background: #304638;
   color: #fff;
+  white-space: nowrap;
 }
 
 .table td {
@@ -55,33 +99,29 @@
   background: #edf2eb;
 }
 
-.error {
-  color: #b91c1c;
-}
-
-.deleteButton {
-  padding: 0.45rem 0.85rem;
-  border: 1px solid #a53629;
-  border-radius: 8px;
-  background-color: #fff5f3;
-  color: #922b21;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+/* Hold e-mail og telefon på én linje. */
+.table td:nth-child(3),
+.table td:nth-child(4) {
   white-space: nowrap;
 }
 
-.deleteButton:hover:not(:disabled) {
-  background-color: #922b21;
-  color: #fff;
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.deleteButton:focus-visible {
-  outline: 2px solid #922b21;
-  outline-offset: 3px;
+@media (max-width: 700px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
 }
 
-.deleteButton:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+@media (max-width: 600px) {
+  .table th,
+  .table td {
+    padding: 0.65rem 0.5rem;
+  }
 }

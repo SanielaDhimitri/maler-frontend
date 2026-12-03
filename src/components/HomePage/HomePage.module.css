@@ -14,19 +14,16 @@
   justify-content: center;
   text-align: center;
   color: #fffaf0;
-
   background-image:
     linear-gradient(rgba(25, 22, 18, 0.48), rgba(25, 22, 18, 0.48)),
-    url("/hero.png");
+    url("../../assets/hero.png");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 }
 
-
 .hero p {
   margin: 0 0 1.25rem;
-  color: #fffaf0;
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -37,7 +34,6 @@
 .hero h1 {
   max-width: 55rem;
   margin: 0;
-  color: #fffaf0;
   font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 700;
   line-height: 1.12;
@@ -45,8 +41,6 @@
   text-shadow: 0 3px 18px rgba(0, 0, 0, 0.4);
 }
 
-
-/* HowItWorks */
 .section {
   box-sizing: border-box;
   width: min(100%, 1440px);
@@ -60,20 +54,23 @@
 }
 
 .offerButton {
+  justify-content: center;
   padding: 1rem 2.5rem;
-  border: 0;
   border-radius: 14px;
   background: #304638;
   color: #fffaf0;
-  font: inherit;
   font-size: 1.4rem;
   font-weight: 700;
-  cursor: pointer;
   transition: background-color 0.2s, transform 0.2s;
 }
 
-.offerButton:hover {
+.offerButton:hover,
+.offerButton:focus-visible {
   background: #26352c;
+  color: #fffaf0;
+}
+
+.offerButton:hover {
   transform: translateY(-2px);
 }
 
@@ -98,7 +95,6 @@
   font-size: clamp(1rem, 1.5vw, 1.2rem);
   font-weight: 500;
   line-height: 1.7;
-  text-align: center;
 }
 
 .steps {
@@ -125,28 +121,11 @@
   font-weight: 700;
 }
 
-.steps strong {
-  color: #26352c;
-}
-
 .steps li p {
   margin: 0.75rem 0 0;
 }
 
-.steps li::marker {
-  color: #304638;
-  font-weight: 700;
-}
-
-.steps strong {
-  color: #26352c;
-}
-
-.steps li p {
-  margin: 0.75rem 0 0;
-}
-
-/* Tablet dhe telefon */
+/* Tablet og mobil */
 @media (max-width: 760px) {
   .hero {
     min-height: 22rem;

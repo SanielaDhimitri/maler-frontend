@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import facade from "../../apiFacade";
 import styles from "./AdminBrugere.module.css";
+import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import ApiError from "../../../errors/ApiError.jsx";
 
 export default function AdminBrugere() {
   const token = facade.getToken();
@@ -17,13 +19,30 @@ export default function AdminBrugere() {
 
     async function loadUsers() {
       try {
-        const data = await facade.fetchData("/users", controller.signal);
-        if (!controller.signal.aborted) setUsers(data);
-      } catch {
+        // Hent brugere fra droplet i produktion.
+         const data = await facade.fetchData("/users", controller.signal);
+
+        // Hent testbrugere fra lokal JSON Server.
+       // const response = await fetch("http://localhost:4000/users", {
+       //   signal: controller.signal, });
+
+       // if (!response.ok) {
+         // throw new Error(`HTTP ${response.status}`); }
+
+      //  const data = await response.json();
+
         if (!controller.signal.aborted) {
-          setError("Brugerne kunne ikke hentes.");
+          setUsers(data);
         }
-      }
+   } catch (error) {
+  if (controller.signal.aborted) return;
+
+  if (error instanceof ApiError && error.status === 403) {
+    setError("Du har ikke adgang til at hente brugerne.");
+  } else {
+    setError("Brugerne kunne ikke hentes.");
+  }
+}
     }
 
     loadUsers();
@@ -44,7 +63,7 @@ export default function AdminBrugere() {
 
       <h1>Brugere</h1>
 
-      {error && <p className={styles.error} role="alert">{error}</p>}
+<ErrorBanner errorMessage={error} />
       {users === null && !error && <p>Henter brugere…</p>}
       {users?.length === 0 && <p>Der er ingen brugere endnu.</p>}
 
@@ -61,22 +80,28 @@ export default function AdminBrugere() {
               </tr>
             </thead>
             <tbody>
-              {users.map((user) => (
-                <tr key={user.id}>
-                  <td>{user.id}</td>
-                  <td>{user.navn || "—"}</td>
-                  <td>{user.email}</td>
-                  <td>{user.telefon || "—"}</td>
-                  <td>
-                    <Link
-                      className={styles.deleteButton}
-                      to={`/admin/brugere/${user.id}/slet`}
-                    >
-                      Slet
-                    </Link>
-                  </td>
-                </tr>
-              ))}
+              {users.map((user) => {
+                const userPath = `/admin/brugere/${encodeURIComponent(user.id)}`;
+
+                return (
+                  <tr key={user.id}>
+                    <td>{user.id}</td>
+                    <td>{user.navn || "—"}</td>
+                    <td>{user.email || "—"}</td>
+                    <td>{user.telefon || "—"}</td>
+                    <td>
+                      <div className={styles.actions}>
+                        <Link className={styles.editButton} to={`${userPath}/rediger`}>
+                          Rediger
+                        </Link>
+                        <Link className={styles.deleteButton} to={`${userPath}/slet`}>
+                          Slet
+                        </Link>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

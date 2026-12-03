@@ -6,7 +6,6 @@
 
 .page h1 {
   margin: 0 0 1.25rem;
-  color: inherit;
   font-size: 2rem;
   line-height: 1.2;
   text-align: center;
@@ -23,57 +22,43 @@
   text-align: left;
 }
 
-.page form p {
-  margin: 0 0 1.25rem;
-}
-
 .page label {
-  display: grid;
-  gap: 0.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
   font-weight: 600;
 }
 
-.page input,
-.page button {
-  box-sizing: border-box;
-  width: 100%;
+.page input {
   min-height: 48px;
   padding: 0.75rem 1rem;
-  border-radius: 8px;
-  font: inherit;
-}
-
-.page input {
   border: 1px solid #aeb7ad;
+  border-radius: 8px;
   background: #fff;
   color: #26352c;
 }
 
-.page button {
-  border: 0;
-  background: #304638;
-  color: #fffaf0;
-  font-weight: 600;
-  cursor: pointer;
+.page input:focus {
+  border-color: #607d66;
+  box-shadow: 0 0 0 0.2rem rgba(48, 70, 56, 0.16);
 }
 
-.page button:hover {
-  background: #26352c;
+.page input[aria-invalid="true"] {
+  border-color: #b91c1c;
 }
+
 .passwordGroup {
   margin-bottom: 1.25rem;
 }
 
 .passwordField {
   position: relative;
-  margin-top: 0.5rem;
 }
 
 .passwordField input {
   padding-right: 3.5rem;
 }
 
-.page .eyeButton {
+.eyeButton {
   position: absolute;
   top: 50%;
   right: 0.25rem;
@@ -82,17 +67,51 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  min-height: 0;
   padding: 0;
+  border: 0;
+  border-radius: 8px;
   background: transparent;
   color: #304638;
+  cursor: pointer;
 }
 
-.page .eyeButton:hover {
+.eyeButton:hover:not(:disabled) {
   background: #dce8de;
 }
+
+.page button[type="submit"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #304638;
+  color: #fffaf0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page button[type="submit"]:hover:not(:disabled) {
+  background: #26352c;
+}
+
+.page button:focus-visible {
+  outline: 2px solid #304638;
+  outline-offset: 3px;
+}
+
+.page button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
 .fieldError {
-  color: #b91c1c;
   margin: 0.35rem 0 0;
+  color: #b91c1c;
   font-size: 0.9rem;
+}
+
+.page form > :global(.alert) {
+  margin: 1rem 0 0;
 }

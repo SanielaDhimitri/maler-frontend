@@ -25,6 +25,11 @@ export default function App() {
     setLoggedIn(true);
   }
 
+  async function login(email, password) {
+    await facade.login(email, password);
+    handleLoginSuccess();
+  }
+
   function handleLogout() {
     facade.logout();
     setLoggedIn(false);
@@ -35,7 +40,7 @@ export default function App() {
       <Navbar loggedIn={loggedIn} onLogout={handleLogout} />
 
       <main>
-        <Outlet context={{ handleLoginSuccess }} />
+        <Outlet context={{ handleLoginSuccess, login }} />
       </main>
 
       <Footer />

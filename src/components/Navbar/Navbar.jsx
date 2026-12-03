@@ -1,124 +1,120 @@
-
-import { useEffect, useState } from 'react';
-import styles from './Navbar.module.css';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import facade from '../../apiFacade';
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import facade from "../../apiFacade";
+import logo from "../../assets/logo.png";
+import styles from "./Navbar.module.css";
 
 export default function Navbar({ loggedIn, onLogout }) {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const token = loggedIn ? facade.getToken() : null;
+  const roles = token ? facade.getUserRoles() : [];
+  const isAdmin = roles.includes("ADMIN");
+  const isMember = roles.includes("MEDLEM");
+  const memberToken = isMember && !isAdmin ? token : null;
 
-  // Finder brugerens rolle
-  const roles = loggedIn ? facade.getUserRoles() : [];
+  const [memberProfile, setMemberProfile] = useState(null);
 
-  const [fullName, setFullName] = useState('');
-
-  // Henter brugerens fulde navn fra backend
   useEffect(() => {
-    if (!loggedIn || roles.includes('ADMIN')) {
-      return;
-    }
+    if (!memberToken) return;
 
     const controller = new AbortController();
+    const { signal } = controller;
 
     async function loadProfile() {
       try {
-        const user = await facade.fetchData('/users/me', controller.signal);
+        // Hent navnet på det indloggede medlem.
+        const user = await facade.fetchFromServer("/users/me", {
+          signal,
+          jwt: memberToken,
+        });
 
-        if (!controller.signal.aborted) {
-          setFullName(user.navn || '');
+        if (!signal.aborted) {
+          setMemberProfile({ token: memberToken, name: user?.navn ?? "" });
         }
       } catch (error) {
-        if (!controller.signal.aborted) {
-          console.error('Kunne ikke hente brugerens navn:', error);
+        if (!signal.aborted) {
+          console.error("Kunne ikke hente brugerens navn:", error);
         }
       }
     }
 
     loadProfile();
-
     return () => controller.abort();
-  }, [loggedIn]);
+  }, [memberToken]);
 
-  // Vælger brugerens side
-  const accountPath = roles.includes('ADMIN') ? '/admin' : '/medlem';
+  const accountPath = isAdmin ? "/admin" : "/medlem";
+  const memberName =
+    memberProfile?.token === memberToken ? memberProfile.name : "";
 
-  // Logger brugeren ud
-function clearLogin() {
-  onLogout();
-  setFullName('');
-}
+  function handleLogout() {
+    onLogout();
+    setMemberProfile(null);
 
-function handleLogout() {
-  clearLogin();
+    // Giv andre åbne faner besked om logout.
+    if (typeof BroadcastChannel !== "undefined") {
+      const channel = new BroadcastChannel("maler-auth");
+      channel.postMessage("logout");
+      channel.close();
+    }
 
-  const channel = new BroadcastChannel('maler-auth');
-  channel.postMessage('logout');
-  channel.close();
+    navigate("/", { replace: true });
+  }
 
-  navigate('/', { replace: true });
-}
-  // Her fortsætter din eksisterende return (...)
   return (
-    <nav className={styles.navbar}>
-      <strong>Maler & Håndværk</strong>
-<Link
-  to="/"
-  className={styles.ydelserButton}
-  onClick={loggedIn ? clearLogin : undefined}
->
-  Forside
-</Link>
+    <nav className={styles.navbar} aria-label="Hovedmenu">
+      <img src={logo} alt="Maler & Håndværk" className={styles.logo} />
 
-<Link
-  to="/ydelser"
-  className={styles.ydelserButton}
-  onClick={loggedIn ? clearLogin : undefined}
->
-  Ydelser
-</Link>
+      <div className={`${styles.menuLinks} gap-2`}>
+        <Link to="/" className={styles.ydelserButton}>
+          Forside
+        </Link>
+        <Link to="/ydelser" className={styles.ydelserButton}>
+          Ydelser
+        </Link>
+      </div>
 
-      <div className={styles.account}> <a href="tel:+4527822320">27 82 23 20</a>
-   
+      <div className={`${styles.account} gap-2`}>
+        <a href="tel:+4527822320" className={styles.ydelserButton}>
+          27 82 23 20
+        </a>
 
-{loggedIn ? (
-  <>
-<button
-  type="button"
-  className={styles.ydelserButton}
-  onClick={() => navigate(accountPath)}
->
-  {roles.includes('ADMIN') ? 'Admin' : fullName || 'Min profil'}
-</button>
+        {loggedIn ? (
+          <>
+            <button
+              type="button"
+              className={styles.ydelserButton}
+              onClick={() => navigate(accountPath)}
+            >
+              {isAdmin ? "Admin" : memberName || "Min profil"}
+            </button>
 
-<button
-  type="button"
-  className={`${styles.ydelserButton} ${styles.logoutButton}`}
-  onClick={handleLogout}
->
-  Log ud
-</button>
-  </>
-) : (
-  <>
- <button
-  type="button"
-  className={styles.ydelserButton}
-  onClick={() => navigate('/login')}
->
-  Log ind
-</button>
+            <button
+              type="button"
+              className={`${styles.ydelserButton} ${styles.logoutButton}`}
+              onClick={handleLogout}
+            >
+              Log ud
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              className={styles.ydelserButton}
+              onClick={() => navigate("/login")}
+            >
+              Log ind
+            </button>
 
-<button
-  type="button"
-  className={styles.ydelserButton}
-  onClick={() => navigate('/opret-konto')}
->
-  Opret konto
-</button>
-  </>
-)}
-
+            <button
+              type="button"
+              className={styles.ydelserButton}
+              onClick={() => navigate("/opret-konto")}
+            >
+              Opret konto
+            </button>
+          </>
+        )}
       </div>
     </nav>
   );
