@@ -38,13 +38,19 @@ export default function Navbar({ loggedIn, onLogout }) {
       }
     }
 
-    loadProfile();
+    queueMicrotask(() => {
+      if (!signal.aborted) {
+        void loadProfile();
+      }
+    });
+
     return () => controller.abort();
   }, [memberToken]);
 
   const accountPath = isAdmin ? "/admin" : "/medlem";
   const memberName =
     memberProfile?.token === memberToken ? memberProfile.name : "";
+  const accountLabel = isAdmin ? "Admin" : memberName || "Min profil";
 
   function handleLogout() {
     onLogout();
@@ -73,49 +79,69 @@ export default function Navbar({ loggedIn, onLogout }) {
         </Link>
       </div>
 
-      <div className={`${styles.account} gap-2`}>
-        <a href="tel:+4527822320" className={styles.ydelserButton}>
-          27 82 23 20
-        </a>
-
-        {loggedIn ? (
-          <>
-            <button
-              type="button"
-              className={styles.ydelserButton}
-              onClick={() => navigate(accountPath)}
-            >
-              {isAdmin ? "Admin" : memberName || "Min profil"}
-            </button>
-
-            <button
-              type="button"
-              className={`${styles.ydelserButton} ${styles.logoutButton}`}
-              onClick={handleLogout}
-            >
-              Log ud
-            </button>
-          </>
-        ) : (
-          <>
-            <button
-              type="button"
-              className={styles.ydelserButton}
-              onClick={() => navigate("/login")}
-            >
-              Log ind
-            </button>
-
-            <button
-              type="button"
-              className={styles.ydelserButton}
-              onClick={() => navigate("/opret-konto")}
-            >
-              Opret konto
-            </button>
-          </>
-        )}
-      </div>
+      <NavbarAccount
+        loggedIn={loggedIn}
+        accountLabel={accountLabel}
+        onOpenAccount={() => navigate(accountPath)}
+        onLogin={() => navigate("/login")}
+        onRegister={() => navigate("/opret-konto")}
+        onLogout={handleLogout}
+      />
     </nav>
+  );
+}
+
+function NavbarAccount({
+  loggedIn,
+  accountLabel,
+  onOpenAccount,
+  onLogin,
+  onRegister,
+  onLogout,
+}) {
+  return (
+    <div className={`${styles.account} gap-2`}>
+      <a href="tel:+4527822320" className={styles.ydelserButton}>
+        27 82 23 20
+      </a>
+
+      {loggedIn ? (
+        <>
+          <button
+            type="button"
+            className={styles.ydelserButton}
+            onClick={onOpenAccount}
+          >
+            {accountLabel}
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.ydelserButton} ${styles.logoutButton}`}
+            onClick={onLogout}
+          >
+            Log ud
+          </button>
+        </>
+      ) : (
+        <>
+          <button
+            type="button"
+            className={styles.ydelserButton}
+            onClick={onLogin}
+          >
+            Log ind
+          </button>
+
+          <button
+            type="button"
+            className={styles.ydelserButton}
+            onClick={onRegister}
+          >
+            Opret konto
+          </button>
+        </>
+      )}
+    </div>
   );
 }

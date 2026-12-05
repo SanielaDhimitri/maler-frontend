@@ -1,66 +1,29 @@
-.page {
-  width: 100%;
-  margin: 0;
-  padding: 0 0 3rem;
-  color: #26352c;
-}
-
-.hero {
-  display: grid;
-  place-items: center;
-  min-height: clamp(180px, 30vw, 280px);
-  margin-bottom: 1.5rem;
-  padding: 1rem;
-  background:
-    linear-gradient(rgb(25 22 18 / 55%), rgb(25 22 18 / 55%)),
-    url("../../assets/hero.png") center / cover no-repeat;
-  color: #fffaf0;
-  text-align: center;
-}
-
-.hero h1 {
-  margin: 0;
-  color: inherit;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-}
-
 .menu {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
 }
 
-.menu a {
-  display: grid;
-  box-sizing: border-box;
-  place-items: center;
-  min-height: 88px;
-  padding: 1rem;
-  border: 1px solid #d3dfd2;
-  border-radius: 12px;
-  background: #304638;
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-  overflow-wrap: anywhere;
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
-.menu a:hover {
-  background: #26352c;
-  color: #fff;
-}
-
-.menu a:focus-visible {
-  outline: 2px solid #304638;
-  outline-offset: 3px;
-}
-
-@media (max-width: 560px) {
+@media (max-width: 575px) {
   .menu {
     grid-template-columns: 1fr;
-    max-width: 360px;
-    margin-inline: auto;
+    max-width: 24rem;
+  }
+
+  .menuButton {
+    min-height: 3.75rem;
   }
 }

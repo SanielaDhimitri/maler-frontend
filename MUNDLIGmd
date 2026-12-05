@@ -1,0 +1,8 @@
+
+### Service 
+vices henter ydelserne 
+fra API’et og gemmer dem i state. 
+Derefter giver komponenten listen 
+videre til ServiceTable som en prop.
+ ServiceTable bruger map() 
+ til at vise én række for hver ydelse.

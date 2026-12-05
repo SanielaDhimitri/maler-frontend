@@ -1,0 +1,105 @@
+.page {
+  padding: 1.5rem 1rem;
+}
+
+.card {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 1rem;
+  border: 1px solid #d3dfd2;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #26352c;
+}
+
+.title {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+}
+
+.requestPreview {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #d3dfd2;
+  border-radius: 0.5rem;
+}
+
+.previewHeader,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.previewHeader {
+  margin-bottom: 0.5rem;
+}
+
+.status {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background: #5c636a;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+.description {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.requestInfo {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.requestInfo dt {
+  font-weight: 600;
+}
+
+.requestInfo dd {
+  margin: 0 0 0.5rem;
+}
+
+.requestInfo dd:last-child {
+  margin-bottom: 0;
+}
+
+.cancelButton,
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid;
+  border-radius: 0.375rem;
+  font: inherit;
+  text-decoration: none;
+}
+
+.cancelButton {
+  border-color: #5c636a;
+  color: #5c636a;
+}
+
+.cancelButton:hover {
+  background: #f4f2ed;
+}
+
+.deleteButton {
+  border-color: #b02a37;
+  background: #b02a37;
+  color: #fff;
+  cursor: pointer;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: #8d202c;
+}
+
+.deleteButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

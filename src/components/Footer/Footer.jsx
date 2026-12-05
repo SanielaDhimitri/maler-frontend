@@ -1,6 +1,24 @@
 import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
 import styles from "./Footer.module.css";
 
+const socialLinks = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/sanieladhimitri",
+    Icon: FaFacebook,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/sanieladhimitri/",
+    Icon: FaInstagram,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/saniela-dhimitri-2a461123a/",
+    Icon: FaLinkedin,
+  },
+];
+
 export default function Footer() {
   return (
     <footer className={styles.footer}>
@@ -30,40 +48,31 @@ export default function Footer() {
           </a>
         </section>
 
-        <section className={`${styles.social} d-flex flex-column align-items-start gap-2`}>
-          <h3>Følg os</h3>
-
-          <a
-            href="https://www.facebook.com/sanieladhimitri"
-            className="d-inline-flex align-items-center gap-2"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaFacebook aria-hidden="true" />
-            <span>Facebook</span>
-          </a>
-
-          <a
-            href="https://www.instagram.com/sanieladhimitri/"
-            className="d-inline-flex align-items-center gap-2"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaInstagram aria-hidden="true" />
-            <span>Instagram</span>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/saniela-dhimitri-2a461123a/"
-            className="d-inline-flex align-items-center gap-2"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaLinkedin aria-hidden="true" />
-            <span>LinkedIn</span>
-          </a>
-        </section>
+        <SocialLinks links={socialLinks} />
       </div>
     </footer>
+  );
+}
+
+function SocialLinks({ links }) {
+  return (
+    <section
+      className={`${styles.social} d-flex flex-column align-items-start gap-2`}
+    >
+      <h3>Følg os</h3>
+
+      {links.map(({ label, href, Icon }) => (
+        <a
+          key={href}
+          href={href}
+          className="d-inline-flex align-items-center gap-2"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon aria-hidden="true" />
+          <span>{label}</span>
+        </a>
+      ))}
+    </section>
   );
 }

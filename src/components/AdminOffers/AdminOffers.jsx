@@ -2,12 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
-import styles from "./AdminTilbud.module.css";
 
 // URL til lokal test med JSON Server.
 // const jsonServerUrl = "http://localhost:4000";
 
-export default function AdminTilbud() {
+export default function AdminOffers() {
   const { requestId } = useParams();
   const token = facade.getToken();
 
@@ -91,15 +90,11 @@ function OfferDetails({ requestId, token }) {
     request.status !== "ANNULLERET" &&
     offer?.status !== "ACCEPTERET";
 
-  async function saveOffer(event) {
-    event.preventDefault();
+  async function saveOffer({ price, description }) {
     if (!canSaveOffer || saving) return;
 
-    const fields = new FormData(event.currentTarget);
-    const pris = Number(fields.get("pris"));
-    const beskrivelse = offer
-      ? offer.beskrivelse
-      : String(fields.get("beskrivelse") ?? "").trim();
+    const pris = Number(price);
+    const beskrivelse = offer ? offer.beskrivelse : description.trim();
 
     if (!Number.isFinite(pris) || pris <= 0) {
       setSaveError("Angiv en gyldig pris.");
@@ -154,111 +149,155 @@ function OfferDetails({ requestId, token }) {
     }
   }
 
+  function cancelEdit() {
+    setSaveError("");
+    setEditing(false);
+  }
+
   return (
-    <main>
-      <h1>Anmodning #{requestId}</h1>
+    <main className="container py-4">
+      <h1 className="mb-4">Anmodning #{requestId}</h1>
 
       <ErrorBanner errorMessage={loadError} />
-      {!request && !loadError && <p>Henter anmodning og tilbud…</p>}
-
-      {request && (
-        <section className={styles.details}>
-          <h2>Kundeoplysninger</h2>
-          <p>{request.userId == null ? "Gæst" : "Medlem"}</p>
-          <p>{request.fornavn} {request.efternavn}</p>
-          <p>E-mail: {request.email}</p>
-          <p>Telefon: {request.telefon}</p>
-          <p>Adresse: {request.adresse}</p>
-
-          <h2>Opgavebeskrivelse</h2>
-          {request.services?.length > 0 && (
-            <p>Valgte ydelser: {request.services.join(", ")}</p>
-          )}
-          <p style={{ whiteSpace: "pre-wrap" }}>{request.beskrivelse}</p>
-          <p>Status: {request.status}</p>
-
-          <h2>Tilbud</h2>
-          {!offer && <p>Intet aktivt tilbud.</p>}
-
-          {offer && (
-            <article>
-              <h3>
-                {offer.pris == null
-                  ? "Pris ikke angivet"
-                  : `${Number(offer.pris).toLocaleString("da-DK")} kr.`}
-              </h3>
-
-              {canSaveOffer && !editing && (
-                <button
-                  type="button"
-                  className={styles.actionButton}
-                  onClick={() => setEditing(true)}
-                >
-                  Rediger pris
-                </button>
-              )}
-
-              <p>Status: {offer.status}</p>
-              <p>{offer.beskrivelse}</p>
-              {offer.bemaerkninger && <p>{offer.bemaerkninger}</p>}
-            </article>
-          )}
-
-          {canSaveOffer && (!offer || editing) && (
-            <form onSubmit={saveOffer}>
-              <label>
-                Pris (kr. ekskl. moms)
-                <input
-                  name="pris"
-                  type="number"
-                  min="0.01"
-                  step="0.01"
-                  defaultValue={offer?.pris ?? ""}
-                  disabled={saving}
-                  required
-                />
-              </label>
-
-              {!offer && (
-                <label>
-                  Beskrivelse
-                  <textarea name="beskrivelse" disabled={saving} required />
-                </label>
-              )}
-
-              <ErrorBanner errorMessage={saveError} />
-
-              <button
-                type="submit"
-                className={styles.actionButton}
-                disabled={saving}
-              >
-                {saving ? "Gemmer…" : offer ? "Gem pris" : "Opret tilbud"}
-              </button>
-
-              {editing && (
-                <button
-                  type="button"
-                  className={`${styles.actionButton} ${styles.cancelButton}`}
-                  disabled={saving}
-                  onClick={() => {
-                    setSaveError("");
-                    setEditing(false);
-                  }}
-                >
-                  Annuller
-                </button>
-              )}
-            </form>
-          )}
-        </section>
+      {!request && !loadError && (
+        <p role="status">Henter anmodning og tilbud…</p>
       )}
 
-      <nav className={styles.pageActions} aria-label="Tilbage til listen">
-        <Link className={styles.actionButton} to="/admin/anmodninger">
+      {request && (
+        <div className="d-grid gap-3">
+          <section className="border rounded p-3">
+            <h2 className="h5">Kundeoplysninger</h2>
+            <p>{request.userId == null ? "Gæst" : "Medlem"}</p>
+            <p>{request.fornavn} {request.efternavn}</p>
+            <p>E-mail: {request.email}</p>
+            <p>Telefon: {request.telefon}</p>
+            <p className="mb-0">Adresse: {request.adresse}</p>
+          </section>
+
+          <section className="border rounded p-3">
+            <h2 className="h5">Opgavebeskrivelse</h2>
+            {request.services?.length > 0 && (
+              <p>Valgte ydelser: {request.services.join(", ")}</p>
+            )}
+            <pre className="text-wrap text-break fs-6">
+              {request.beskrivelse}
+            </pre>
+            <p className="mb-0">Status: {request.status}</p>
+          </section>
+
+          <section className="border rounded p-3">
+            <h2 className="h5">Tilbud</h2>
+            {!offer && <p>Intet aktivt tilbud.</p>}
+
+            {offer && (
+              <article>
+                <h3 className="h6">
+                  {offer.pris == null
+                    ? "Pris ikke angivet"
+                    : `${Number(offer.pris).toLocaleString("da-DK")} kr.`}
+                </h3>
+                <p>Status: {offer.status}</p>
+                <p>{offer.beskrivelse}</p>
+                {offer.bemaerkninger && <p>{offer.bemaerkninger}</p>}
+
+                {canSaveOffer && !editing && (
+                  <button
+                    type="button"
+                    className="btn btn-outline-success"
+                    onClick={() => setEditing(true)}
+                  >
+                    Rediger pris
+                  </button>
+                )}
+              </article>
+            )}
+
+            {canSaveOffer && (!offer || editing) && (
+              <OfferForm
+                offer={offer}
+                onSave={saveOffer}
+                onCancel={cancelEdit}
+                saving={saving}
+                saveError={saveError}
+              />
+            )}
+          </section>
+        </div>
+      )}
+
+      <nav className="mt-4" aria-label="Tilbage til listen">
+        <Link className="btn btn-outline-secondary" to="/admin/anmodninger">
           ← Tilbage til anmodninger
         </Link>
       </nav>
     </main>
+  );
+}
+
+function OfferForm({ offer, onSave, onCancel, saving, saveError }) {
+  const [price, setPrice] = useState(String(offer?.pris ?? ""));
+  const [description, setDescription] = useState("");
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    onSave({ price, description });
+  }
+
+  return (
+    <form className="mt-3" onSubmit={handleSubmit}>
+      <div className="mb-3">
+        <label htmlFor="offer-price" className="form-label">
+          Pris (kr. ekskl. moms)
+        </label>
+        <input
+          id="offer-price"
+          name="pris"
+          type="number"
+          min="0.01"
+          step="0.01"
+          className="form-control"
+          value={price}
+          onChange={(event) => setPrice(event.target.value)}
+          disabled={saving}
+          required
+        />
+      </div>
+
+      {!offer && (
+        <div className="mb-3">
+          <label htmlFor="offer-description" className="form-label">
+            Beskrivelse
+          </label>
+          <textarea
+            id="offer-description"
+            name="beskrivelse"
+            className="form-control"
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            disabled={saving}
+            required
+          />
+        </div>
+      )}
+
+      <ErrorBanner errorMessage={saveError} />
+
+      <div className="d-flex flex-wrap gap-2">
+        <button type="submit" className="btn btn-success" disabled={saving}>
+          {saving ? "Gemmer…" : offer ? "Gem pris" : "Opret tilbud"}
+        </button>
+
+        {offer && (
+          <button
+            type="button"
+            className="btn btn-outline-secondary"
+            onClick={onCancel}
+            disabled={saving}
+          >
+            Annuller
+          </button>
+        )}
+      </div>
+    </form>
   );
 }

@@ -1,0 +1,10 @@
+  {"workrequests": [
+    {
+      "id": "test-1",
+      "services": ["Tapetsering TEST"],
+      "dato": "2026-12-05",
+      "offers": []
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
