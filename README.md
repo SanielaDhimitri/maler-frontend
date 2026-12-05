@@ -1,31 +1,24 @@
-# React + Vite
+# Maler & Håndværk
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Maler & Håndværk er mit portfolio-projekt til frontendeksamen.
+Formålet er at gøre det nemt for kunder at se virksomhedens
+ydelser og sende en forespørgsel på et tilbud. Medlemmer kan
+logge ind og se deres egne forespørgsler.
 
-Currently, two official plugins are available:
+## Live version
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Åbn Maler & Håndværk](https://app.dhmalerogbyggeservice.dk/)
 
-## React Compiler
+## Teknologi og deployment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Frontend er bygget med React og Vite. Jeg bruger React Router
+til navigation, CSS Modules til styling og fetch til at
+kommunikere med Java-backendens REST API.
 
-## Expanding the Oxlint configuration
+GitHub Actions bygger og deployer frontend til DigitalOcean.
+Caddy serverer applikationen over HTTPS.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Dokumentation
 
-
-
-## kodetssh 
-root@46.101.212.176
-a-         npm.cmd run backend
-b-         start http://localhost:4000/users
-npm.cmd run jsonserver
-npm.cmd run dev
-npm.cmd run build
-npm.cmd run preview
-
-https://api.dhmalerogbyggeservice.dk/=Backend online
-http://localhost:7070/=Backend-in Java lokal
-http://localhost:4000/=JSON Server lokal
+- [JSON-data](./JSONDB.md)
+- [Fejl og fejlhåndtering](./ERROR.md)
