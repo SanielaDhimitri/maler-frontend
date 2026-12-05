@@ -4,6 +4,32 @@ import { fetchFromServer } from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
 import styles from "./Services.module.css";
 
+function ServiceTable({ services }) {
+  return (
+    <div className="table-responsive">
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th scope="col">Nr.</th>
+            <th scope="col">Ydelse</th>
+            <th scope="col">Beskrivelse</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {services.map((service, index) => (
+            <tr key={service.id}>
+              <td>{index + 1}</td>
+              <td>{service.navn}</td>
+              <td>{service.beskrivelse}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function Services() {
   const navigate = useNavigate();
   const [services, setServices] = useState(null);
@@ -15,21 +41,10 @@ export default function Services() {
 
     async function loadServices() {
       try {
-        // Hent de offentlige ydelser fra Java-backenden.
         const data = await fetchFromServer("/services", {
           includeAuth: false,
           signal,
         });
-
-        // Alternativ til lokal test med JSON Server.
-        // Kommentér Java-kaldet ovenfor ud, og brug koden herunder.
-        // const response = await fetch("http://localhost:4000/services", {
-        //   signal,
-        // });
-        // if (!response.ok) {
-        //   throw new Error(`HTTP ${response.status}`);
-        // }
-        // const data = await response.json();
 
         if (!signal.aborted) {
           setServices(data);
@@ -42,6 +57,7 @@ export default function Services() {
     }
 
     loadServices();
+
     return () => controller.abort();
   }, []);
 
@@ -67,29 +83,7 @@ export default function Services() {
 
       {services === null && !error && <p role="status">Henter ydelser…</p>}
       {services?.length === 0 && <p>Der er ingen ydelser endnu.</p>}
-
-      {services?.length > 0 && (
-        <div className="table-responsive">
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th scope="col">Nr.</th>
-                <th scope="col">Ydelse</th>
-                <th scope="col">Beskrivelse</th>
-              </tr>
-            </thead>
-            <tbody>
-              {services.map((service, index) => (
-                <tr key={service.id}>
-                  <td>{index + 1}</td>
-                  <td>{service.navn}</td>
-                  <td>{service.beskrivelse}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      {services?.length > 0 && <ServiceTable services={services} />}
     </section>
   );
 }

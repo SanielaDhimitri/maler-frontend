@@ -32,6 +32,10 @@ function ProfileName() {
     return () => controller.abort();
   }, []);
 
+  return <ProfileNameView name={name} error={error} />;
+}
+
+function ProfileNameView({ name, error }) {
   return (
     <div>
       <ErrorBanner errorMessage={error} />

@@ -1,0 +1,44 @@
+{
+  "services": [
+    {
+      "id": "1",
+      "navn": "Tapetsering",
+      "beskrivelse": "Opsætning af tapet"
+    },
+    {
+      "id": "2",
+      "navn": "Maling",
+      "beskrivelse": "Maling af vægge og lofter"
+    },
+    {
+      "id": "3",
+      "navn": "Opsætning af filt",
+      "beskrivelse": "Opsætning af glat filt på klargjorte vægge og lofter"
+    },
+    {
+      "id": "4",
+      "navn": "Fjernelse af tapet og filt",
+      "beskrivelse": "Fjernelse af gammelt tapet og filt før klargøring af væggene"
+    },
+    {
+      "id": "5",
+      "navn": "Maling af træværk",
+      "beskrivelse": "Klargøring og maling af døre, karme, paneler og fodlister"
+    },
+    {
+      "id": "6",
+      "navn": "Udvendigt malerarbejde",
+      "beskrivelse": "Maling af facader og udvendigt træværk"
+    },
+    {
+      "id": "7",
+      "navn": "Fraflytningsmaling",
+      "beskrivelse": "Maling af vægge og lofter ved fraflytning"
+    },
+    {
+      "id": "8",
+      "navn": "Spartling",
+      "beskrivelse": "Spartling af vægge og lofter"
+    }
+  ]
+}

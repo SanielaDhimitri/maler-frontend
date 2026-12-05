@@ -2,12 +2,19 @@ import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
-import styles from "./AdminRequests.module.css";
 
 const requestsPath = "/admin/anmodninger";
 
 // URL til lokal test med JSON Server.
 // const jsonServerUrl = "http://localhost:4000";
+
+const offerButtonClasses = {
+  "Tilbud accepteret": "btn-success",
+  "Afventer svar": "btn-outline-primary",
+  "Mangler tilbud": "btn-outline-warning text-dark",
+  "Tilbud annulleret": "btn-outline-secondary",
+  "Tilbud kunne ikke hentes": "btn-outline-danger",
+};
 
 function getOfferLabel(offers) {
   if (offers.some((offer) => offer.status === "ACCEPTERET")) {
@@ -80,99 +87,113 @@ export default function AdminRequests() {
   }
 
   return (
-    <main id="anmodninger-top">
-      <nav className={styles.pageActions} aria-label="Tilbage til admin">
-        <Link className={styles.actionButton} to="/admin">
+    <main id="anmodninger-top" className="container py-4">
+      <nav className="mb-3" aria-label="Tilbage til admin">
+        <Link className="btn btn-outline-secondary" to="/admin">
           ← Tilbage til admin
         </Link>
       </nav>
 
-      <h1>Anmodninger</h1>
+      <h1 className="mb-4">Anmodninger</h1>
 
       <ErrorBanner errorMessage={requestsError} />
       <ErrorBanner errorMessage={offersError} />
 
-      {requests === null && !requestsError && <p>Henter anmodninger…</p>}
+      {requests === null && !requestsError && (
+        <p role="status">Henter anmodninger…</p>
+      )}
       {requests?.length === 0 && <p>Der er ingen anmodninger endnu.</p>}
 
       {requests?.length > 0 && (
-        <div className={styles.tableArea}>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Nr.</th>
-                <th scope="col">Ydelse</th>
-                <th scope="col">Kunde</th>
-                <th scope="col">Dato</th>
-                <th scope="col">Tilbud</th>
-                <th scope="col">Handling</th>
-              </tr>
-            </thead>
-            <tbody>
-              {requests.map((request) => {
-                const requestOffers = offers?.filter(
-                  (offer) => String(offer.workRequestId) === String(request.id),
-                );
-
-                let offerLabel = "Henter tilbud…";
-                if (offersError) offerLabel = "Tilbud kunne ikke hentes";
-                if (requestOffers) offerLabel = getOfferLabel(requestOffers);
-
-                const requestPath =
-                  `${requestsPath}/${encodeURIComponent(request.id)}`;
-
-                return (
-                  <tr key={request.id}>
-                    <td>#{request.id}</td>
-                    <td>
-                      {request.services?.join(", ") || "Ingen ydelse angivet"}
-                    </td>
-                    <td>
-                      {request.userId == null
-                        ? "Gæst"
-                        : [request.fornavn, request.efternavn]
-                            .filter(Boolean)
-                            .join(" ") || "—"}
-                    </td>
-                    <td>
-                      {Array.isArray(request.dato) && request.dato.length === 3
-                        ? request.dato.slice().reverse().join(".")
-                        : "—"}
-                    </td>
-                    <td>
-                      <Link
-                        className={`${styles.actionButton} ${styles.offerStatus}`}
-                        data-offer-label={offerLabel}
-                        to={`${requestPath}/tilbud`}
-                      >
-                        {offerLabel}
-                      </Link>
-                    </td>
-                    <td>
-                      <Link
-                        className={`${styles.actionButton} ${styles.deleteButton}`}
-                        to={`${requestPath}/slet`}
-                        aria-label={`Slet anmodning #${request.id}`}
-                      >
-                        🗑 Slet
-                      </Link>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <RequestsTable
+          requests={requests}
+          offers={offers}
+          offersError={offersError}
+        />
       )}
 
-      <nav className={styles.pageActions} aria-label="Sidenavigation">
-        <a className={styles.actionButton} href="#anmodninger-top">
+      <nav className="d-flex flex-wrap gap-2 mt-4" aria-label="Sidenavigation">
+        <a className="btn btn-outline-secondary" href="#anmodninger-top">
           ↑ Til toppen
         </a>
-        <Link className={styles.actionButton} to="/admin">
+        <Link className="btn btn-outline-secondary" to="/admin">
           ← Tilbage til admin
         </Link>
       </nav>
     </main>
+  );
+}
+
+function RequestsTable({ requests, offers, offersError }) {
+  return (
+    <div className="table-responsive">
+      <table className="table table-striped table-hover align-middle mb-0">
+        <thead className="table-light">
+          <tr>
+            <th scope="col">Nr.</th>
+            <th scope="col">Ydelse</th>
+            <th scope="col">Kunde</th>
+            <th scope="col">Dato</th>
+            <th scope="col">Tilbud</th>
+            <th scope="col">Handling</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {requests.map((request) => {
+            const requestOffers = offers?.filter(
+              (offer) => String(offer.workRequestId) === String(request.id),
+            );
+
+            let offerLabel = "Henter tilbud…";
+            if (offersError) offerLabel = "Tilbud kunne ikke hentes";
+            if (requestOffers) offerLabel = getOfferLabel(requestOffers);
+
+            const offerButtonClass =
+              offerButtonClasses[offerLabel] ?? "btn-outline-secondary";
+            const requestPath =
+              `${requestsPath}/${encodeURIComponent(request.id)}`;
+
+            return (
+              <tr key={request.id}>
+                <th scope="row">#{request.id}</th>
+                <td>
+                  {request.services?.join(", ") || "Ingen ydelse angivet"}
+                </td>
+                <td>
+                  {request.userId == null
+                    ? "Gæst"
+                    : [request.fornavn, request.efternavn]
+                        .filter(Boolean)
+                        .join(" ") || "—"}
+                </td>
+                <td className="text-nowrap">
+                  {Array.isArray(request.dato) && request.dato.length === 3
+                    ? request.dato.slice().reverse().join(".")
+                    : "—"}
+                </td>
+                <td>
+                  <Link
+                    className={`btn btn-sm ${offerButtonClass}`}
+                    to={`${requestPath}/tilbud`}
+                  >
+                    {offerLabel}
+                  </Link>
+                </td>
+                <td>
+                  <Link
+                    className="btn btn-sm btn-outline-danger text-nowrap"
+                    to={`${requestPath}/slet`}
+                    aria-label={`Slet anmodning #${request.id}`}
+                  >
+                    🗑 Slet
+                  </Link>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }

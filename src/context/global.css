@@ -1,0 +1,20 @@
+body.light {
+  color-scheme: light;
+  --page-bg: #f4f2ed;
+  --surface-bg: #ffffff;
+  --text-color: #26352c;
+  --border-color: #d3dfd2;
+}
+
+body.dark {
+  color-scheme: dark;
+  --page-bg: #18221c;
+  --surface-bg: #24332a;
+  --text-color: #edf4ee;
+  --border-color: #53675a;
+}
+
+body {
+  background-color: var(--page-bg, #f4f2ed);
+  color: var(--text-color, #26352c);
+}

@@ -1,0 +1,127 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "navn": "Anna Test",
+      "email": "anna@example.com",
+      "telefon": "00000001",
+      "password": "$2b$12$cP3PnGTSG3Dt32q/MAWQyeOKKYk4bvcx9YbLFQM0Bc8rCIG/hUtNS",
+      "adresse": "København",
+      "roles": [
+        "MEDLEM"
+      ]
+    },
+    {
+      "id": "2",
+      "navn": "Peter Test",
+      "email": "peter@example.com",
+      "telefon": "00000002",
+      "password": "12345",
+      "adresse": "Roskilde",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "id": "3",
+      "navn": "Mikkel Test",
+      "email": "mikkel@example.com",
+      "telefon": "00000003",
+      "password": "12345",
+      "adresse": "Lyngby",
+      "roles": [
+        "MEDARBEJDER"
+      ]
+    },
+    {
+      "id": "4",
+      "navn": "Sara Test",
+      "email": "sara@example.com",
+      "telefon": "00000004",
+      "password": "12345",
+      "adresse": "Gentofte",
+      "roles": [
+        "MEDLEM"
+      ]
+    },
+    {
+      "id": "5",
+      "navn": "Anders Test",
+      "email": "anders@example.com",
+      "telefon": "00000005",
+      "password": "12345",
+      "adresse": "Hellerup",
+      "roles": [
+        "MEDLEM"
+      ]
+    },
+    {
+      "id": "6",
+      "navn": "Emma Test",
+      "email": "emma@example.com",
+      "telefon": "00000006",
+      "password": "12345",
+      "adresse": "Charlottenlund",
+      "roles": [
+        "MEDLEM"
+      ]
+    },
+    {
+      "navn": "Opdateret testbruger",
+      "email": "crud-test@example.com",
+      "telefon": "00000000",
+      "adresse": "Testvej 1",
+      "roles": [
+        "MEDLEM"
+      ],
+      "id": "BbqcLoyCG-Y"
+    }
+  ],
+  
+  "services": [
+    {
+      "navn": "Tapetsering TEST",
+      "beskrivelse": "Opsætning af tapet",
+      "id": "1"
+    },
+    {
+      "id": "3",
+      "navn": "Opsætning af filt TEST",
+      "beskrivelse": "Opsætning af glat filt på klargjorte vægge og lofter"
+    },
+    {
+      "id": "4",
+      "navn": "Fjernelse af tapet og filt TEST",
+      "beskrivelse": "Fjernelse af gammelt tapet og filt før klargøring af væggene"
+    },
+    {
+      "id": "5",
+      "navn": "Maling af træværk TEST",
+      "beskrivelse": "Klargøring og maling af døre, karme, paneler og fodlister"
+    },
+    {
+      "id": "6",
+      "navn": "Udvendigt malerarbejde TEST",
+      "beskrivelse": "Maling af facader og udvendigt træværk"
+    },
+    {
+      "id": "8",
+      "navn": "Spartling TEST",
+      "beskrivelse": "Spartling af vægge og lofter"
+    },
+    {
+      "id": "Z9Y35-G8WdQ",
+      "navn": "Maling af vægge og lofter TEST",
+      "beskrivelse": "Vi maler vægge og lofter og afdækker gulve og møbler inden arbejdet."
+    }
+  ],
+  "workrequests": [
+    {
+      "id": "test-1",
+      "services": ["Tapetsering TEST"],
+      "dato": "2026-12-05",
+      "offers": []
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

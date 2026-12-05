@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
-import styles from "./SletYdelse.module.css";
 
 const servicesPath = "/admin/ydelser";
 
-export default function SletYdelse() {
+export default function DeleteService() {
   const { serviceId } = useParams();
   const token = facade.getToken();
 
@@ -102,42 +101,55 @@ function DeleteConfirmation({ serviceId, token }) {
   }
 
   return (
-    <section className={styles.card}>
-      <h1>Slet ydelse</h1>
+    <main className="container py-4">
+      <section className="card mx-auto col-md-8 col-lg-6">
+        <div className="card-body">
+          <h1 className="h3 mb-3">Slet ydelse</h1>
 
-      <ErrorBanner errorMessage={loadError} />
-      {service === null && !loadError && <p role="status">Henter ydelse…</p>}
+          <ErrorBanner errorMessage={loadError} />
+          {service === null && !loadError && (
+            <p role="status">Henter ydelse…</p>
+          )}
 
-      {service ? (
-        <form onSubmit={handleDelete}>
-          <p>
-            Er du sikker på, at du vil slette <strong>{service.navn}</strong>?
-          </p>
-          <p>Ydelsen slettes permanent.</p>
+          {service ? (
+            <DeleteServiceForm
+              serviceName={service.navn}
+              deleting={deleting}
+              deleteError={deleteError}
+              onSubmit={handleDelete}
+            />
+          ) : (
+            <Link className="btn btn-outline-secondary" to={servicesPath}>
+              ← Tilbage til ydelser
+            </Link>
+          )}
+        </div>
+      </section>
+    </main>
+  );
+}
 
-          <ErrorBanner errorMessage={deleteError} />
+function DeleteServiceForm({ serviceName, deleting, deleteError, onSubmit }) {
+  return (
+    <form onSubmit={onSubmit}>
+      <p>
+        Er du sikker på, at du vil slette <strong>{serviceName}</strong>?
+      </p>
+      <p>Ydelsen slettes permanent.</p>
 
-          <div className={styles.actions}>
-            {!deleting && (
-              <Link className={styles.cancelButton} to={servicesPath}>
-                Annuller
-              </Link>
-            )}
+      <ErrorBanner errorMessage={deleteError} />
 
-            <button
-              type="submit"
-              className={styles.deleteButton}
-              disabled={deleting}
-            >
-              {deleting ? "Sletter…" : "Slet permanent"}
-            </button>
-          </div>
-        </form>
-      ) : (
-        <Link className={styles.cancelButton} to={servicesPath}>
-          ← Tilbage til ydelser
-        </Link>
-      )}
-    </section>
+      <div className="d-flex flex-wrap gap-2">
+        {!deleting && (
+          <Link className="btn btn-outline-secondary" to={servicesPath}>
+            Annuller
+          </Link>
+        )}
+
+        <button type="submit" className="btn btn-danger" disabled={deleting}>
+          {deleting ? "Sletter…" : "Slet permanent"}
+        </button>
+      </div>
+    </form>
   );
 }

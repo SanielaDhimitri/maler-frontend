@@ -1,0 +1,58 @@
+{
+  "users": [
+  {
+    "id": "1",
+    "navn": "Anna Test",
+    "email": "anna@example.com",
+    "telefon": "00000001",
+      "password": "12345",
+    "adresse": "København",
+    "roles": ["MEDLEM"]
+  },
+  {
+    "id": "2",
+    "navn": "Peter Test",
+    "email": "peter@example.com",
+    "telefon": "00000002",
+      "password": "12345",
+    "adresse": "Roskilde",
+    "roles": ["ADMIN"]
+  },
+  {
+    "id": "3",
+    "navn": "Mikkel Test",
+    "email": "mikkel@example.com",
+    "telefon": "00000003",
+      "password": "12345",
+    "adresse": "Lyngby",
+    "roles": ["MEDARBEJDER"]
+  },
+  {
+    "id": "4",
+    "navn": "Sara Test",
+    "email": "sara@example.com",
+    "telefon": "00000004",
+      "password": "12345",
+    "adresse": "Gentofte",
+    "roles": ["MEDLEM"]
+  },
+  {
+    "id": "5",
+    "navn": "Anders Test",
+    "email": "anders@example.com",
+    "telefon": "00000005",
+      "password": "12345",
+    "adresse": "Hellerup",
+    "roles": ["MEDLEM"]
+  },
+  {
+    "id": "6",
+    "navn": "Emma Test",
+    "email": "emma@example.com",
+    "telefon": "00000006",
+      "password": "12345",
+    "adresse": "Charlottenlund",
+    "roles": ["MEDLEM"]
+  }
+]
+}

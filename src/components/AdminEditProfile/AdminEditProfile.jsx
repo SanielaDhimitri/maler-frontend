@@ -44,7 +44,6 @@ function EditProfileForm({ userId }) {
 
     async function loadProfile() {
       try {
-        // Hent brugerprofilen fra Java-backenden.
         const user = await facade.fetchFromServer(userEndpoint, {
           signal: controller.signal,
         });
@@ -100,7 +99,6 @@ function EditProfileForm({ userId }) {
     setSaveError("");
 
     try {
-      // Gem profiloplysningerne i Java-backenden.
       await facade.fetchFromServer(userEndpoint, {
         method: "PUT",
         body: changes,
@@ -139,7 +137,6 @@ function EditProfileForm({ userId }) {
     setResettingPassword(true);
 
     try {
-      // Java-backenden hasher og gemmer den nye adgangskode.
       await facade.fetchFromServer(`${userEndpoint}/password`, {
         method: "PATCH",
         body: { newPassword },
@@ -168,63 +165,15 @@ function EditProfileForm({ userId }) {
 
       {profile && (
         <div className="mx-auto col-md-8 col-lg-6">
-          <form onSubmit={saveProfile}>
-            <div className="mb-3">
-              <label htmlFor="edit-navn" className="form-label">Navn</label>
-              <input
-                id="edit-navn"
-                name="navn"
-                className="form-control"
-                value={profile.navn}
-                onChange={updateField}
-                disabled={busy}
-                required
-              />
-            </div>
-
-            <div className="mb-3">
-              <label htmlFor="edit-email" className="form-label">E-mail</label>
-              <input
-                id="edit-email"
-                name="email"
-                type="email"
-                className="form-control"
-                value={profile.email}
-                onChange={updateField}
-                disabled={busy}
-                required
-              />
-            </div>
-
-            <div className="mb-3">
-              <label htmlFor="edit-telefon" className="form-label">Telefon</label>
-              <input
-                id="edit-telefon"
-                name="telefon"
-                type="tel"
-                className="form-control"
-                value={profile.telefon}
-                onChange={updateField}
-                disabled={busy}
-              />
-            </div>
-
-            <ErrorBanner errorMessage={saveError} />
-
-            <div className="d-flex gap-2">
-              <button type="submit" className="btn btn-success" disabled={busy}>
-                {saving ? "Gemmer…" : "Gem"}
-              </button>
-              <button
-                type="button"
-                className="btn btn-outline-secondary"
-                onClick={() => navigate(usersPath)}
-                disabled={busy}
-              >
-                Annuller
-              </button>
-            </div>
-          </form>
+          <ProfileForm
+            profile={profile}
+            onChange={updateField}
+            onSubmit={saveProfile}
+            onCancel={() => navigate(usersPath)}
+            busy={busy}
+            saving={saving}
+            saveError={saveError}
+          />
 
           <form onSubmit={resetPassword} className="mt-4 border-top pt-4">
             <label htmlFor="edit-password" className="form-label">
@@ -257,7 +206,9 @@ function EditProfileForm({ userId }) {
 
             <ErrorBanner errorMessage={resetError} />
             {resetSuccess && (
-              <p className="text-success" role="status">{resetSuccess}</p>
+              <p className="text-success" role="status">
+                {resetSuccess}
+              </p>
             )}
 
             <button
@@ -271,5 +222,81 @@ function EditProfileForm({ userId }) {
         </div>
       )}
     </section>
+  );
+}
+
+function ProfileForm({
+  profile,
+  onChange,
+  onSubmit,
+  onCancel,
+  busy,
+  saving,
+  saveError,
+}) {
+  return (
+    <form onSubmit={onSubmit}>
+      <div className="mb-3">
+        <label htmlFor="edit-navn" className="form-label">
+          Navn
+        </label>
+        <input
+          id="edit-navn"
+          name="navn"
+          className="form-control"
+          value={profile.navn}
+          onChange={onChange}
+          disabled={busy}
+          required
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="edit-email" className="form-label">
+          E-mail
+        </label>
+        <input
+          id="edit-email"
+          name="email"
+          type="email"
+          className="form-control"
+          value={profile.email}
+          onChange={onChange}
+          disabled={busy}
+          required
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="edit-telefon" className="form-label">
+          Telefon
+        </label>
+        <input
+          id="edit-telefon"
+          name="telefon"
+          type="tel"
+          className="form-control"
+          value={profile.telefon}
+          onChange={onChange}
+          disabled={busy}
+        />
+      </div>
+
+      <ErrorBanner errorMessage={saveError} />
+
+      <div className="d-flex gap-2">
+        <button type="submit" className="btn btn-success" disabled={busy}>
+          {saving ? "Gemmer…" : "Gem"}
+        </button>
+        <button
+          type="button"
+          className="btn btn-outline-secondary"
+          onClick={onCancel}
+          disabled={busy}
+        >
+          Annuller
+        </button>
+      </div>
+    </form>
   );
 }

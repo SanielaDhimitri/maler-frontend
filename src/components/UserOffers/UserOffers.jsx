@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
-import styles from "./UsersTilbud.module.css";
+import styles from "./UserOffers.module.css";
 
 const memberPath = "/medlem";
 
@@ -12,7 +12,7 @@ const statusLabels = {
   ANNULLERET: "Tilbud afvist",
 };
 
-export default function UsersTilbud() {
+export default function UserOffers() {
   const { offerId } = useParams();
   const { state } = useLocation();
   const token = facade.getToken();
@@ -96,32 +96,36 @@ function OfferDetails({ offer, token }) {
 
       <ErrorBanner errorMessage={error} />
 
-      {canAnswer && (
-        <div className={styles.actions}>
-          <button
-            type="button"
-            disabled={saving}
-            onClick={() => answerOffer("accept")}
-          >
-            Acceptér tilbud
-          </button>
-
-          <button
-            type="button"
-            className={styles.reject}
-            disabled={saving}
-            onClick={() => answerOffer("reject")}
-          >
-            Afvis tilbud
-          </button>
-
-          {saving && <p className="mb-0" role="status">Gemmer svar…</p>}
-        </div>
-      )}
+      {canAnswer && <OfferActions saving={saving} onAnswer={answerOffer} />}
 
       <p>
         <Link to={memberPath}>← Tilbage til Min side</Link>
       </p>
     </main>
+  );
+}
+
+function OfferActions({ saving, onAnswer }) {
+  return (
+    <div className={styles.actions}>
+      <button
+        type="button"
+        disabled={saving}
+        onClick={() => onAnswer("accept")}
+      >
+        Acceptér tilbud
+      </button>
+
+      <button
+        type="button"
+        className={styles.reject}
+        disabled={saving}
+        onClick={() => onAnswer("reject")}
+      >
+        Afvis tilbud
+      </button>
+
+      {saving && <p className="mb-0" role="status">Gemmer svar…</p>}
+    </div>
   );
 }

@@ -1,0 +1,32 @@
+### 1. Hent alle brugere – forventet 200 OK
+GET http://localhost:4000/users
+
+### 2. Opret en testbruger – forventet 201 Created
+# @name opretTestbruger
+POST http://localhost:4000/users
+Content-Type: application/json
+
+{
+  "navn": "Testbruger",
+  "email": "crud-test@example.com",
+  "telefon": "00000000",
+  "adresse": "Testvej 1",
+  "roles": ["MEDLEM"]
+}
+
+### 3. Hent testbrugeren – forventet 200 OK
+GET http://localhost:4000/users/{{opretTestbruger.response.body.$.id}}
+
+### 4. Redigér testbrugerens navn – forventet 200 OK
+PATCH http://localhost:4000/users/{{opretTestbruger.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "navn": "Opdateret testbruger"
+}
+
+### 5. Slet testbrugeren
+DELETE http://localhost:4000/users/{{opretTestbruger.response.body.$.id}}
+
+### 6. Kontrollér sletningen – forventet 404 Not Found
+GET http://localhost:4000/users/{{opretTestbruger.response.body.$.id}}

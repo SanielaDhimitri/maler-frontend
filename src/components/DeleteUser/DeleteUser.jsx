@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
-import styles from "./SletUser.module.css";
 
 const usersPath = "/admin/brugere";
 
-export default function SletUser() {
+export default function DeleteUser() {
   const { userId } = useParams();
   const token = facade.getToken();
 
@@ -105,37 +104,51 @@ function DeleteConfirmation({ userId, token }) {
   }
 
   return (
-    <section className={styles.card}>
-      <h1>Slet bruger</h1>
+    <main className="container py-4">
+      <section className="card mx-auto col-md-8 col-lg-6">
+        <div className="card-body">
+          <h1 className="h3 mb-3">Slet bruger</h1>
 
-      <ErrorBanner errorMessage={loadError} />
-      {user === null && !loadError && <p role="status">Henter bruger…</p>}
+          <ErrorBanner errorMessage={loadError} />
+          {user === null && !loadError && (
+            <p role="status">Henter bruger…</p>
+          )}
 
-      {user && (
-        <form onSubmit={handleDelete}>
-          <p>
-            Vil du slette <strong>{user.navn || user.email}</strong> permanent?
-          </p>
+          {user && (
+            <DeleteUserForm
+              userLabel={user.navn || user.email}
+              deleting={deleting}
+              deleteError={deleteError}
+              onSubmit={handleDelete}
+            />
+          )}
 
-          <ErrorBanner errorMessage={deleteError} />
-
-          <div className={styles.actions}>
-            <button
-              type="submit"
-              className={styles.deleteButton}
-              disabled={deleting}
+          {!deleting && (
+            <Link
+              className="btn btn-outline-secondary"
+              to={usersPath}
             >
-              {deleting ? "Sletter…" : "Slet permanent"}
-            </button>
-          </div>
-        </form>
-      )}
+              ← Tilbage til brugere
+            </Link>
+          )}
+        </div>
+      </section>
+    </main>
+  );
+}
 
-      {!deleting && (
-        <Link className={styles.cancelButton} to={usersPath}>
-          ← Tilbage til brugere
-        </Link>
-      )}
-    </section>
+function DeleteUserForm({ userLabel, deleting, deleteError, onSubmit }) {
+  return (
+    <form className="mb-3" onSubmit={onSubmit}>
+      <p>
+        Vil du slette <strong>{userLabel}</strong> permanent?
+      </p>
+
+      <ErrorBanner errorMessage={deleteError} />
+
+      <button type="submit" className="btn btn-danger" disabled={deleting}>
+        {deleting ? "Sletter…" : "Slet permanent"}
+      </button>
+    </form>
   );
 }

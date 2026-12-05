@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
-import styles from "./WrMedlem.module.css";
+import styles from "./MemberWorkRequests.module.css";
 
 const memberPath = "/medlem";
 
-export default function WrMedlem() {
+export default function MemberWorkRequests() {
   const token = facade.getToken();
   const navigate = useNavigate();
 
@@ -15,17 +15,14 @@ export default function WrMedlem() {
   const [loadError, setLoadError] = useState("");
   const [submitError, setSubmitError] = useState("");
   const [sending, setSending] = useState(false);
+  const [serviceId, setServiceId] = useState("");
+  const [description, setDescription] = useState("");
 
   useEffect(() => {
     if (!token) return;
 
     const controller = new AbortController();
     const { signal } = controller;
-
-    setProfile(null);
-    setServices([]);
-    setLoadError("");
-    setSubmitError("");
 
     async function loadServices() {
       // Hent de offentlige ydelser fra Java-backenden.
@@ -63,7 +60,19 @@ export default function WrMedlem() {
       }
     }
 
-    loadForm();
+    queueMicrotask(() => {
+      if (signal.aborted) return;
+
+      setProfile(null);
+      setServices([]);
+      setLoadError("");
+      setSubmitError("");
+      setServiceId("");
+      setDescription("");
+
+      void loadForm();
+    });
+
     return () => controller.abort();
   }, [token]);
 
@@ -75,9 +84,7 @@ export default function WrMedlem() {
 
     setSubmitError("");
 
-    const fields = new FormData(event.currentTarget);
-    const serviceId = fields.get("serviceId");
-    const beskrivelse = String(fields.get("beskrivelse") ?? "").trim();
+    const beskrivelse = description.trim();
     const selectedService = services.find(
       (service) => String(service.id) === serviceId,
     );
@@ -95,7 +102,6 @@ export default function WrMedlem() {
     setSending(true);
 
     try {
-      // Send forespørgslen med medlemmets JWT.
       await facade.fetchFromServer("/workrequests", {
         method: "POST",
         jwt: token,
@@ -139,43 +145,16 @@ export default function WrMedlem() {
               <p><strong>Adresse:</strong> {profile.adresse || "—"}</p>
             </div>
 
-            <form onSubmit={handleSubmit}>
-              <p>
-                <label>
-                  Vælg ydelse
-                  <select
-                    name="serviceId"
-                    defaultValue=""
-                    disabled={sending || services.length === 0}
-                    required
-                  >
-                    <option value="" disabled>Vælg en ydelse</option>
-                    {services.map((service) => (
-                      <option key={service.id} value={service.id}>
-                        {service.navn}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </p>
-
-              {services.length === 0 && (
-                <p>Der er ingen ydelser at vælge imellem.</p>
-              )}
-
-              <p>
-                <label>
-                  Beskriv opgaven
-                  <textarea name="beskrivelse" disabled={sending} required />
-                </label>
-              </p>
-
-              <ErrorBanner errorMessage={submitError} />
-
-              <button type="submit" disabled={sending || services.length === 0}>
-                {sending ? "Sender…" : "Send forespørgsel"}
-              </button>
-            </form>
+            <MemberRequestForm
+              services={services}
+              serviceId={serviceId}
+              description={description}
+              onServiceChange={setServiceId}
+              onDescriptionChange={setDescription}
+              onSubmit={handleSubmit}
+              sending={sending}
+              submitError={submitError}
+            />
           </>
         )}
 
@@ -184,5 +163,63 @@ export default function WrMedlem() {
         </Link>
       </section>
     </main>
+  );
+}
+
+function MemberRequestForm({
+  services,
+  serviceId,
+  description,
+  onServiceChange,
+  onDescriptionChange,
+  onSubmit,
+  sending,
+  submitError,
+}) {
+  const hasServices = services.length > 0;
+
+  return (
+    <form onSubmit={onSubmit}>
+      <p>
+        <label>
+          Vælg ydelse
+          <select
+            name="serviceId"
+            value={serviceId}
+            onChange={(event) => onServiceChange(event.target.value)}
+            disabled={sending || !hasServices}
+            required
+          >
+            <option value="" disabled>Vælg en ydelse</option>
+            {services.map((service) => (
+              <option key={service.id} value={String(service.id)}>
+                {service.navn}
+              </option>
+            ))}
+          </select>
+        </label>
+      </p>
+
+      {!hasServices && <p>Der er ingen ydelser at vælge imellem.</p>}
+
+      <p>
+        <label>
+          Beskriv opgaven
+          <textarea
+            name="beskrivelse"
+            value={description}
+            onChange={(event) => onDescriptionChange(event.target.value)}
+            disabled={sending}
+            required
+          />
+        </label>
+      </p>
+
+      <ErrorBanner errorMessage={submitError} />
+
+      <button type="submit" disabled={sending || !hasServices}>
+        {sending ? "Sender…" : "Send forespørgsel"}
+      </button>
+    </form>
   );
 }

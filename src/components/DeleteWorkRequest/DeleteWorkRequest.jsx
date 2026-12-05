@@ -3,14 +3,14 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import facade from "../../apiFacade";
 import ApiError from "../../../errors/ApiError.jsx";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
-import styles from "./AnmodigSlet.module.css";
+import styles from "./DeleteWorkRequest.module.css";
 
 const requestsPath = "/admin/anmodninger";
 
 // URL til lokal test med JSON Server.
 // const jsonServerUrl = "http://localhost:4000";
 
-export default function AnmodigSlet() {
+export default function DeleteWorkRequest() {
   const { requestId } = useParams();
   const token = facade.getToken();
 
@@ -112,59 +112,70 @@ function DeleteRequest({ requestId, token }) {
       setDeleting(false);
     }
   }
-
   return (
-    <main className={styles.card}>
-      <h1>Slet anmodning #{requestId}</h1>
+    <main className={styles.page}>
+      <section className={styles.card}>
+        <h1 className={styles.title}>Slet anmodning #{requestId}</h1>
 
-      <ErrorBanner errorMessage={loadError} />
-      {!request && !loadError && <p role="status">Henter anmodning…</p>}
+        <ErrorBanner errorMessage={loadError} />
+        {!request && !loadError && (
+          <p role="status">Henter anmodning…</p>
+        )}
 
-      {request && (
-        <>
-          <p>Er du sikker på, at du vil slette denne anmodning?</p>
+        {request && (
+          <>
+            <p>Er du sikker på, at du vil slette denne anmodning?</p>
+            <RequestPreview request={request} />
+            <p>Anmodningen slettes permanent.</p>
+          </>
+        )}
 
-          <div className={styles.requestPreview}>
-            <div className={styles.previewHeader}>
-              <span className={styles.requestNumber}>#{request.id}</span>
-              <span className={styles.status} data-status={request.status}>
-                {request.status}
-              </span>
-            </div>
+        <ErrorBanner errorMessage={deleteError} />
 
-            <h2>{request.beskrivelse || "Ingen beskrivelse"}</h2>
+        <div className={styles.actions}>
+          {!deleting && (
+            <Link className={styles.cancelButton} to={requestsPath}>
+              ← Annuller
+            </Link>
+          )}
 
-            <dl className={styles.requestInfo}>
-              <div>
-                <dt>Kunde</dt>
-                <dd>{request.fornavn} {request.efternavn}</dd>
-              </div>
-
-              <div>
-                <dt>Kundetype</dt>
-                <dd>{request.userId == null ? "Gæst" : "Medlem"}</dd>
-              </div>
-
-              <div>
-                <dt>Adresse</dt>
-                <dd>{request.adresse || "Ikke angivet"}</dd>
-              </div>
-            </dl>
-          </div>
-
-          <p>Anmodningen slettes permanent.</p>
-        </>
-      )}
-
-      <ErrorBanner errorMessage={deleteError} />
-
-      <div className={styles.actions}>
-        {!deleting && <Link to={requestsPath}>← Annuller</Link>}
-
-        <button type="button" onClick={handleDelete} disabled={!canDelete}>
-          {deleting ? "Sletter…" : "Slet permanent"}
-        </button>
-      </div>
+          <button
+            type="button"
+            className={styles.deleteButton}
+            onClick={handleDelete}
+            disabled={!canDelete}
+          >
+            {deleting ? "Sletter…" : "Slet permanent"}
+          </button>
+        </div>
+      </section>
     </main>
   );
 }
+
+function RequestPreview({ request }) {
+  return (
+    <div className={styles.requestPreview}>
+      <div className={styles.previewHeader}>
+        <strong>#{request.id}</strong>
+        <span className={styles.status}>{request.status}</span>
+      </div>
+
+      <h2 className={styles.description}>
+        {request.beskrivelse || "Ingen beskrivelse"}
+      </h2>
+
+      <dl className={styles.requestInfo}>
+        <dt>Kunde</dt>
+        <dd>{request.fornavn} {request.efternavn}</dd>
+
+        <dt>Kundetype</dt>
+        <dd>{request.userId == null ? "Gæst" : "Medlem"}</dd>
+
+        <dt>Adresse</dt>
+        <dd>{request.adresse || "Ikke angivet"}</dd>
+      </dl>
+    </div>
+  );
+}
+ 
