@@ -1,0 +1,50 @@
+name: Deploy frontend to DigitalOcean
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maler-frontend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+        env:
+          VITE_API_URL: https://api.dhmalerogbyggeservice.dk/api
+
+      - name: Load deployment key
+        uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.DO_SSH_KEY }}
+
+      - name: Verify Droplet identity
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' '46.101.212.176 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEyQQRZyXgmQV/tL2tXWnwXvdE73AUdbQ9/08lrY2CC/' >> ~/.ssh/known_hosts
+
+      - name: Upload frontend
+        env:
+          DO_DROPLET_IP: ${{ secrets.DO_DROPLET_IP }}
+        run: |
+          rsync -avz -e 'ssh -o StrictHostKeyChecking=yes' \
+            dist/ "jetty@${DO_DROPLET_IP}:/home/jetty/deployment/site/maler-frontend/"
