@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./AdminOffers.module.css";
 
 // URL til lokal test med JSON Server.
 // const jsonServerUrl = "http://localhost:4000";
@@ -155,8 +156,8 @@ function OfferDetails({ requestId, token }) {
   }
 
   return (
-    <main className="container py-4">
-      <h1 className="mb-4">Anmodning #{requestId}</h1>
+    <main className={styles.page}>
+      <h1 className={styles.title}>Anmodning #{requestId}</h1>
 
       <ErrorBanner errorMessage={loadError} />
       {!request && !loadError && (
@@ -164,34 +165,32 @@ function OfferDetails({ requestId, token }) {
       )}
 
       {request && (
-        <div className="d-grid gap-3">
-          <section className="border rounded p-3">
-            <h2 className="h5">Kundeoplysninger</h2>
+        <div className={styles.details}>
+          <section className={styles.card}>
+            <h2>Kundeoplysninger</h2>
             <p>{request.userId == null ? "Gæst" : "Medlem"}</p>
             <p>{request.fornavn} {request.efternavn}</p>
             <p>E-mail: {request.email}</p>
             <p>Telefon: {request.telefon}</p>
-            <p className="mb-0">Adresse: {request.adresse}</p>
+            <p>Adresse: {request.adresse}</p>
           </section>
 
-          <section className="border rounded p-3">
-            <h2 className="h5">Opgavebeskrivelse</h2>
+          <section className={styles.card}>
+            <h2>Opgavebeskrivelse</h2>
             {request.services?.length > 0 && (
               <p>Valgte ydelser: {request.services.join(", ")}</p>
             )}
-            <pre className="text-wrap text-break fs-6">
-              {request.beskrivelse}
-            </pre>
-            <p className="mb-0">Status: {request.status}</p>
+            <pre className={styles.description}>{request.beskrivelse}</pre>
+            <p>Status: {request.status}</p>
           </section>
 
-          <section className="border rounded p-3">
-            <h2 className="h5">Tilbud</h2>
+          <section className={styles.card}>
+            <h2>Tilbud</h2>
             {!offer && <p>Intet aktivt tilbud.</p>}
 
             {offer && (
               <article>
-                <h3 className="h6">
+                <h3 className={styles.price}>
                   {offer.pris == null
                     ? "Pris ikke angivet"
                     : `${Number(offer.pris).toLocaleString("da-DK")} kr.`}
@@ -203,7 +202,7 @@ function OfferDetails({ requestId, token }) {
                 {canSaveOffer && !editing && (
                   <button
                     type="button"
-                    className="btn btn-outline-success"
+                    className={styles.secondaryButton}
                     onClick={() => setEditing(true)}
                   >
                     Rediger pris
@@ -225,8 +224,8 @@ function OfferDetails({ requestId, token }) {
         </div>
       )}
 
-      <nav className="mt-4" aria-label="Tilbage til listen">
-        <Link className="btn btn-outline-secondary" to="/admin/anmodninger">
+      <nav className={styles.navigation} aria-label="Tilbage til listen">
+        <Link className={styles.secondaryButton} to="/admin/anmodninger">
           ← Tilbage til anmodninger
         </Link>
       </nav>
@@ -244,18 +243,16 @@ function OfferForm({ offer, onSave, onCancel, saving, saveError }) {
   }
 
   return (
-    <form className="mt-3" onSubmit={handleSubmit}>
-      <div className="mb-3">
-        <label htmlFor="offer-price" className="form-label">
-          Pris (kr. ekskl. moms)
-        </label>
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <div className={styles.field}>
+        <label htmlFor="offer-price">Pris (kr. ekskl. moms)</label>
         <input
           id="offer-price"
           name="pris"
           type="number"
           min="0.01"
           step="0.01"
-          className="form-control"
+          className={styles.input}
           value={price}
           onChange={(event) => setPrice(event.target.value)}
           disabled={saving}
@@ -264,14 +261,13 @@ function OfferForm({ offer, onSave, onCancel, saving, saveError }) {
       </div>
 
       {!offer && (
-        <div className="mb-3">
-          <label htmlFor="offer-description" className="form-label">
-            Beskrivelse
-          </label>
+        <div className={styles.field}>
+          <label htmlFor="offer-description">Beskrivelse</label>
           <textarea
             id="offer-description"
             name="beskrivelse"
-            className="form-control"
+            rows={4}
+            className={styles.input}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             disabled={saving}
@@ -282,15 +278,15 @@ function OfferForm({ offer, onSave, onCancel, saving, saveError }) {
 
       <ErrorBanner errorMessage={saveError} />
 
-      <div className="d-flex flex-wrap gap-2">
-        <button type="submit" className="btn btn-success" disabled={saving}>
+      <div className={styles.actions}>
+        <button type="submit" className={styles.primaryButton} disabled={saving}>
           {saving ? "Gemmer…" : offer ? "Gem pris" : "Opret tilbud"}
         </button>
 
         {offer && (
           <button
             type="button"
-            className="btn btn-outline-secondary"
+            className={styles.secondaryButton}
             onClick={onCancel}
             disabled={saving}
           >

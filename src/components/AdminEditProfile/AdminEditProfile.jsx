@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./AdminEditProfile.module.css";
 
 const usersPath = "/admin/brugere";
 
@@ -153,7 +154,7 @@ function EditProfileForm({ userId }) {
   }
 
   return (
-    <section className="container py-4">
+    <section className={`container py-4 ${styles.page}`}>
       <Link to={usersPath} className="btn btn-outline-secondary mb-3">
         ← Tilbage til brugere
       </Link>
@@ -179,6 +180,7 @@ function EditProfileForm({ userId }) {
             <label htmlFor="edit-password" className="form-label">
               Ny adgangskode
             </label>
+
             <div className="input-group mb-3">
               <input
                 id="edit-password"
@@ -205,6 +207,7 @@ function EditProfileForm({ userId }) {
             </div>
 
             <ErrorBanner errorMessage={resetError} />
+
             {resetSuccess && (
               <p className="text-success" role="status">
                 {resetSuccess}
@@ -300,3 +303,7 @@ function ProfileForm({
     </form>
   );
 }
+// loadProfile() henter brugerens oplysninger fra API'et.
+// saveProfile() gemmer ændringer i brugerens profil.
+// resetPassword() gemmer en ny adgangskode til brugeren.
+///return (...)=bestemmer hvad visses

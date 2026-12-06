@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./AdminServices.module.css";
 
 const servicesEndpoint = "/services";
 
@@ -143,16 +144,16 @@ export default function AdminServices() {
   }
 
   return (
-    <main className="container py-4">
-      <Link className="btn btn-outline-secondary mb-3" to="/admin">
+    <main className={styles.page}>
+      <Link className={styles.button} to="/admin">
         ← Tilbage til admin
       </Link>
 
-      <h1 className="mb-4">Administrer ydelser</h1>
+      <h1 className={styles.title}>Administrer ydelser</h1>
 
       <button
         type="button"
-        className="btn btn-success mb-3"
+        className={`${styles.button} ${styles.primary}`}
         onClick={() => openEditor()}
         disabled={busy || isEditorOpen}
       >
@@ -199,23 +200,14 @@ function ServiceForm({
   onCancel,
 }) {
   return (
-    <form
-      ref={formRef}
-      className="border rounded p-3 mb-4"
-      onSubmit={onSubmit}
-    >
-      <h2 className="h5 mb-3">
-        {editor.id == null ? "Ny ydelse" : "Rediger ydelse"}
-      </h2>
+    <form ref={formRef} className={styles.form} onSubmit={onSubmit}>
+      <h2>{editor.id == null ? "Ny ydelse" : "Rediger ydelse"}</h2>
 
-      <div className="mb-3">
-        <label htmlFor="service-name" className="form-label">
-          Navn
-        </label>
+      <div className={styles.field}>
+        <label htmlFor="service-name">Navn</label>
         <input
           id="service-name"
           name="navn"
-          className="form-control"
           value={editor.navn ?? ""}
           onChange={onChange}
           disabled={busy}
@@ -223,14 +215,12 @@ function ServiceForm({
         />
       </div>
 
-      <div className="mb-3">
-        <label htmlFor="service-description" className="form-label">
-          Beskrivelse
-        </label>
+      <div className={styles.field}>
+        <label htmlFor="service-description">Beskrivelse</label>
         <textarea
           id="service-description"
           name="beskrivelse"
-          className="form-control"
+          rows={4}
           value={editor.beskrivelse ?? ""}
           onChange={onChange}
           disabled={busy}
@@ -239,13 +229,17 @@ function ServiceForm({
 
       <ErrorBanner errorMessage={actionError} />
 
-      <div className="d-flex flex-wrap gap-2">
-        <button type="submit" className="btn btn-success" disabled={busy}>
+      <div className={styles.actions}>
+        <button
+          type="submit"
+          className={`${styles.button} ${styles.primary}`}
+          disabled={busy}
+        >
           {busy ? "Gemmer…" : "Gem"}
         </button>
         <button
           type="button"
-          className="btn btn-outline-secondary"
+          className={styles.button}
           onClick={onCancel}
           disabled={busy}
         >
@@ -258,9 +252,9 @@ function ServiceForm({
 
 function ServicesTable({ services, disabled, onEdit, onDelete }) {
   return (
-    <div className="table-responsive">
-      <table className="table table-striped table-hover align-middle">
-        <thead className="table-light">
+    <div className={styles.tableWrapper}>
+      <table className={styles.table}>
+        <thead>
           <tr>
             <th scope="col">Nr.</th>
             <th scope="col">Ydelse</th>
@@ -275,10 +269,10 @@ function ServicesTable({ services, disabled, onEdit, onDelete }) {
               <td>{service.navn}</td>
               <td>{service.beskrivelse}</td>
               <td>
-                <div className="d-flex flex-wrap gap-2">
+                <div className={styles.actions}>
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-secondary"
+                    className={styles.button}
                     disabled={disabled}
                     onClick={() => onEdit(service)}
                   >
@@ -286,7 +280,7 @@ function ServicesTable({ services, disabled, onEdit, onDelete }) {
                   </button>
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-danger"
+                    className={`${styles.button} ${styles.danger}`}
                     disabled={disabled}
                     onClick={() => onDelete(service.id)}
                   >

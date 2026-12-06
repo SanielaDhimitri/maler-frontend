@@ -47,7 +47,9 @@ export default function Services() {
         });
 
         if (!signal.aborted) {
-          setServices(data);
+        setServices(data);
+        //TEST for error boundary
+       //setServices([...data, null]);
         }
       } catch {
         if (!signal.aborted) {
@@ -78,9 +80,9 @@ export default function Services() {
       </Link>
 
       <h1>Vores ydelser</h1>
-
-      <ErrorBanner errorMessage={error} />
-
+// error bander
+      <ErrorBanner errorMessage={error} /> //errorMessage=prop der tager ErrorBanner
+//sides tilstand
       {services === null && !error && <p role="status">Henter ydelser…</p>}
       {services?.length === 0 && <p>Der er ingen ydelser endnu.</p>}
       {services?.length > 0 && <ServiceTable services={services} />}

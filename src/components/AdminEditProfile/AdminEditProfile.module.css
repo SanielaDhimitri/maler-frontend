@@ -1,0 +1,55 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #26352c;
+  text-align: left;
+}
+
+.page h1 {
+  text-align: left;
+}
+
+.page form {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #d3dfd2;
+  border-radius: 12px;
+  background: #f4f2ed;
+}
+
+.page label {
+  font-weight: 600;
+}
+
+.page input {
+  min-height: 44px;
+  border-color: #829786;
+}
+
+.page :global(.btn) {
+  min-height: 44px;
+}
+
+.page :global(.btn-outline-secondary) {
+  border-color: #829786;
+  background: #dce8de;
+  color: #26352c;
+}
+
+.page :global(.btn-outline-secondary):not(:disabled):hover {
+  background: #cbdccc;
+}
+
+.page :global(.btn-success) {
+  border-color: #304638;
+  background: #304638;
+  color: #fff;
+}
+
+.page :global(.btn-success):not(:disabled):hover {
+  background: #26352c;
+}
+
+.page :is(input, button, a):focus-visible {
+  outline: 2px solid #304638;
+  outline-offset: 3px;
+}

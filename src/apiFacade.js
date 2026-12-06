@@ -60,7 +60,7 @@ export async function login(credentials) {
 if (!response.ok) {
   throw new ApiError(
     response.status,
-    `Login mislykkedes (${response.status}).`,
+    `Login mislykkedes (${response.status}).`, //fx=Login mislykkedes (401)
   );
 }
 
@@ -121,11 +121,11 @@ if (!response.ok) {
 
   throw new ApiError(
     response.status,
-    message || `API-kald mislykkedes (${response.status}).`,
+    message || `API-kald mislykkedes (${response.status}).`,  // Fx "API-kald mislykkedes (500)
   );
 }
 
-  if (response.status === 204) return null;
+  if (response.status === 204) return null;// 
 
   const contentType = response.headers.get("content-type") ?? "";
   return contentType.includes("application/json")

@@ -3,6 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
 import ApiError from "../../../errors/ApiError.jsx";
+import styles from "./AdminUsers.module.css";
 
 export default function AdminUsers() {
   const token = facade.getToken();
@@ -55,12 +56,12 @@ export default function AdminUsers() {
   }
 
   return (
-    <main className="container py-4">
-      <Link className="btn btn-outline-secondary mb-3" to="/admin">
+    <main className={styles.page}>
+      <Link className={styles.button} to="/admin">
         ← Tilbage til admin
       </Link>
 
-      <h1 className="mb-4">Brugere</h1>
+      <h1 className={styles.title}>Brugere</h1>
 
       <ErrorBanner errorMessage={error} />
       {users === null && !error && <p role="status">Henter brugere…</p>}
@@ -73,9 +74,9 @@ export default function AdminUsers() {
 
 function UsersTable({ users }) {
   return (
-    <div className="table-responsive">
-      <table className="table table-striped table-hover align-middle">
-        <thead className="table-light">
+    <div className={styles.tableWrapper}>
+      <table className={styles.table}>
+        <thead>
           <tr>
             <th scope="col">ID</th>
             <th scope="col">Navn</th>
@@ -96,15 +97,15 @@ function UsersTable({ users }) {
                 <td>{user.email || "—"}</td>
                 <td>{user.telefon || "—"}</td>
                 <td>
-                  <div className="d-flex flex-wrap gap-2">
+                  <div className={styles.actions}>
                     <Link
-                      className="btn btn-sm btn-outline-secondary"
+                      className={styles.button}
                       to={`${userPath}/rediger`}
                     >
                       Rediger
                     </Link>
                     <Link
-                      className="btn btn-sm btn-outline-danger"
+                      className={`${styles.button} ${styles.danger}`}
                       to={`${userPath}/slet`}
                     >
                       Slet

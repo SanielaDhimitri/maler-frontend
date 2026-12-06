@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./AdminRequests.module.css";
 
 const requestsPath = "/admin/anmodninger";
 
@@ -9,11 +10,11 @@ const requestsPath = "/admin/anmodninger";
 // const jsonServerUrl = "http://localhost:4000";
 
 const offerButtonClasses = {
-  "Tilbud accepteret": "btn-success",
-  "Afventer svar": "btn-outline-primary",
-  "Mangler tilbud": "btn-outline-warning text-dark",
-  "Tilbud annulleret": "btn-outline-secondary",
-  "Tilbud kunne ikke hentes": "btn-outline-danger",
+  "Tilbud accepteret": styles.accepted,
+  "Afventer svar": styles.pending,
+  "Mangler tilbud": styles.missing,
+  "Tilbud annulleret": styles.neutral,
+  "Tilbud kunne ikke hentes": styles.danger,
 };
 
 function getOfferLabel(offers) {
@@ -87,14 +88,14 @@ export default function AdminRequests() {
   }
 
   return (
-    <main id="anmodninger-top" className="container py-4">
-      <nav className="mb-3" aria-label="Tilbage til admin">
-        <Link className="btn btn-outline-secondary" to="/admin">
+    <main id="anmodninger-top" className={styles.page}>
+      <nav className={styles.navigation} aria-label="Tilbage til admin">
+        <Link className={styles.button} to="/admin">
           ← Tilbage til admin
         </Link>
       </nav>
 
-      <h1 className="mb-4">Anmodninger</h1>
+      <h1 className={styles.title}>Anmodninger</h1>
 
       <ErrorBanner errorMessage={requestsError} />
       <ErrorBanner errorMessage={offersError} />
@@ -112,11 +113,11 @@ export default function AdminRequests() {
         />
       )}
 
-      <nav className="d-flex flex-wrap gap-2 mt-4" aria-label="Sidenavigation">
-        <a className="btn btn-outline-secondary" href="#anmodninger-top">
+      <nav className={styles.navigation} aria-label="Sidenavigation">
+        <a className={styles.button} href="#anmodninger-top">
           ↑ Til toppen
         </a>
-        <Link className="btn btn-outline-secondary" to="/admin">
+        <Link className={styles.button} to="/admin">
           ← Tilbage til admin
         </Link>
       </nav>
@@ -126,9 +127,9 @@ export default function AdminRequests() {
 
 function RequestsTable({ requests, offers, offersError }) {
   return (
-    <div className="table-responsive">
-      <table className="table table-striped table-hover align-middle mb-0">
-        <thead className="table-light">
+    <div className={styles.tableWrapper}>
+      <table className={styles.table}>
+        <thead>
           <tr>
             <th scope="col">Nr.</th>
             <th scope="col">Ydelse</th>
@@ -150,7 +151,7 @@ function RequestsTable({ requests, offers, offersError }) {
             if (requestOffers) offerLabel = getOfferLabel(requestOffers);
 
             const offerButtonClass =
-              offerButtonClasses[offerLabel] ?? "btn-outline-secondary";
+              offerButtonClasses[offerLabel] ?? styles.neutral;
             const requestPath =
               `${requestsPath}/${encodeURIComponent(request.id)}`;
 
@@ -167,14 +168,14 @@ function RequestsTable({ requests, offers, offersError }) {
                         .filter(Boolean)
                         .join(" ") || "—"}
                 </td>
-                <td className="text-nowrap">
+                <td className={styles.date}>
                   {Array.isArray(request.dato) && request.dato.length === 3
                     ? request.dato.slice().reverse().join(".")
                     : "—"}
                 </td>
                 <td>
                   <Link
-                    className={`btn btn-sm ${offerButtonClass}`}
+                    className={`${styles.button} ${offerButtonClass}`}
                     to={`${requestPath}/tilbud`}
                   >
                     {offerLabel}
@@ -182,7 +183,7 @@ function RequestsTable({ requests, offers, offersError }) {
                 </td>
                 <td>
                   <Link
-                    className="btn btn-sm btn-outline-danger text-nowrap"
+                    className={`${styles.button} ${styles.danger}`}
                     to={`${requestPath}/slet`}
                     aria-label={`Slet anmodning #${request.id}`}
                   >

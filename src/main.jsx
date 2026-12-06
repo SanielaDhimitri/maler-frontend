@@ -34,14 +34,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <ThemeProvider>
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <ErrorBoundary>
-              <App />
-            </ErrorBoundary>
-          }
-        >
+          <Route  path="/" element={ <ErrorBoundary> <App /> </ErrorBoundary>} >
           <Route index element={<HomePage />} />
           <Route path="tilbud" element={<WorkRequestForm />} />
           <Route path="ydelser" element={<Services />} />

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
+import styles from "./DeleteService.module.css";
 
 const servicesPath = "/admin/ydelser";
 
@@ -101,29 +102,27 @@ function DeleteConfirmation({ serviceId, token }) {
   }
 
   return (
-    <main className="container py-4">
-      <section className="card mx-auto col-md-8 col-lg-6">
-        <div className="card-body">
-          <h1 className="h3 mb-3">Slet ydelse</h1>
+    <main className={styles.page}>
+      <section className={styles.card}>
+        <h1 className={styles.title}>Slet ydelse</h1>
 
-          <ErrorBanner errorMessage={loadError} />
-          {service === null && !loadError && (
-            <p role="status">Henter ydelse…</p>
-          )}
+        <ErrorBanner errorMessage={loadError} />
+        {service === null && !loadError && (
+          <p role="status">Henter ydelse…</p>
+        )}
 
-          {service ? (
-            <DeleteServiceForm
-              serviceName={service.navn}
-              deleting={deleting}
-              deleteError={deleteError}
-              onSubmit={handleDelete}
-            />
-          ) : (
-            <Link className="btn btn-outline-secondary" to={servicesPath}>
-              ← Tilbage til ydelser
-            </Link>
-          )}
-        </div>
+        {service ? (
+          <DeleteServiceForm
+            serviceName={service.navn}
+            deleting={deleting}
+            deleteError={deleteError}
+            onSubmit={handleDelete}
+          />
+        ) : (
+          <Link className={styles.button} to={servicesPath}>
+            ← Tilbage til ydelser
+          </Link>
+        )}
       </section>
     </main>
   );
@@ -139,14 +138,18 @@ function DeleteServiceForm({ serviceName, deleting, deleteError, onSubmit }) {
 
       <ErrorBanner errorMessage={deleteError} />
 
-      <div className="d-flex flex-wrap gap-2">
+      <div className={styles.actions}>
         {!deleting && (
-          <Link className="btn btn-outline-secondary" to={servicesPath}>
+          <Link className={styles.button} to={servicesPath}>
             Annuller
           </Link>
         )}
 
-        <button type="submit" className="btn btn-danger" disabled={deleting}>
+        <button
+          type="submit"
+          className={`${styles.button} ${styles.danger}`}
+          disabled={deleting}
+        >
           {deleting ? "Sletter…" : "Slet permanent"}
         </button>
       </div>
