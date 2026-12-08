@@ -126,12 +126,60 @@ export default function AdminRequests() {
 }
 
 function RequestsTable({ requests, offers, offersError }) {
+    const [query, setQuery] = useState("");
+  const [sortDirection, setSortDirection] = useState("descending");
+
+  const search = query.trim().toLocaleLowerCase("da-DK");
+
+  const visibleRequests = requests
+    .filter((request) => {
+      const name = [request.fornavn, request.efternavn]
+        .filter(Boolean)
+        .join(" ");
+
+      const customer = request.userId == null ? `Gæst ${name}` : name;
+      return customer.toLocaleLowerCase("da-DK").includes(search);
+    })
+    .sort((a, b) =>
+      sortDirection === "ascending" ? a.id - b.id : b.id - a.id,
+    );
   return (
     <div className={styles.tableWrapper}>
+            <label className="d-block mb-3">
+        Søg efter kundenavn
+        <input
+          type="search"
+          className="form-control mt-1"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </label>
       <table className={styles.table}>
         <thead>
           <tr>
-            <th scope="col">Nr.</th>
+                       <th scope="col" aria-sort={sortDirection}>
+              <div className="d-flex align-items-center gap-1">
+                Nr.
+                <button
+                  type="button"
+                  className={styles.button}
+                  aria-label="Sortér fra højeste til laveste ID"
+                  aria-pressed={sortDirection === "descending"}
+                  onClick={() => setSortDirection("descending")}
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  className={styles.button}
+                  aria-label="Sortér fra laveste til højeste ID"
+                  aria-pressed={sortDirection === "ascending"}
+                  onClick={() => setSortDirection("ascending")}
+                >
+                  ↑
+                </button>
+              </div>
+            </th>
             <th scope="col">Ydelse</th>
             <th scope="col">Kunde</th>
             <th scope="col">Dato</th>
@@ -141,7 +189,13 @@ function RequestsTable({ requests, offers, offersError }) {
         </thead>
 
         <tbody>
-          {requests.map((request) => {
+          {visibleRequests.length === 0 && (
+            <tr>
+              <td colSpan={6}>Ingen resultater.</td>
+            </tr>
+          )}
+
+          {visibleRequests.map((request) => {
             const requestOffers = offers?.filter(
               (offer) => String(offer.workRequestId) === String(request.id),
             );
@@ -152,8 +206,7 @@ function RequestsTable({ requests, offers, offersError }) {
 
             const offerButtonClass =
               offerButtonClasses[offerLabel] ?? styles.neutral;
-            const requestPath =
-              `${requestsPath}/${encodeURIComponent(request.id)}`;
+            const requestPath = `${requestsPath}/${encodeURIComponent(request.id)}`;
 
             return (
               <tr key={request.id}>

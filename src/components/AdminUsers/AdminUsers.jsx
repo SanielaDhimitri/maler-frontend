@@ -73,12 +73,56 @@ export default function AdminUsers() {
 }
 
 function UsersTable({ users }) {
+  //Serch efter navn
+    const [query, setQuery] = useState("");
+  const [sortDirection, setSortDirection] = useState("descending");
+
+  const search = query.trim().toLocaleLowerCase("da-DK");
+
+  const visibleUsers = users
+    .filter((user) =>
+      (user.navn ?? "").toLocaleLowerCase("da-DK").includes(search),
+    )
+    .sort((a, b) =>
+      sortDirection === "ascending" ? a.id - b.id : b.id - a.id,
+    );
   return (
     <div className={styles.tableWrapper}>
+            <label className="d-block mb-3">
+        Søg efter navn
+        <input
+          type="search"
+          className="form-control mt-1"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </label>
       <table className={styles.table}>
         <thead>
           <tr>
-            <th scope="col">ID</th>
+                       <th scope="col" aria-sort={sortDirection}>
+              <div className="d-flex align-items-center gap-1">
+                ID
+                <button
+                  type="button"
+                  className={styles.button}
+                  aria-label="Sortér fra højeste til laveste ID"
+                  aria-pressed={sortDirection === "descending"}
+                  onClick={() => setSortDirection("descending")}
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  className={styles.button}
+                  aria-label="Sortér fra laveste til højeste ID"
+                  aria-pressed={sortDirection === "ascending"}
+                  onClick={() => setSortDirection("ascending")}
+                >
+                  ↑
+                </button>
+              </div>
+            </th>
             <th scope="col">Navn</th>
             <th scope="col">E-mail</th>
             <th scope="col">Telefon</th>
@@ -87,7 +131,13 @@ function UsersTable({ users }) {
         </thead>
 
         <tbody>
-          {users.map((user) => {
+                 {visibleUsers.length === 0 && (
+            <tr>
+              <td colSpan={5}>Ingen brugere fundet.</td>
+            </tr>
+          )}
+
+          {visibleUsers.map((user) => {
             const userPath = `/admin/brugere/${encodeURIComponent(user.id)}`;
 
             return (
@@ -98,10 +148,7 @@ function UsersTable({ users }) {
                 <td>{user.telefon || "—"}</td>
                 <td>
                   <div className={styles.actions}>
-                    <Link
-                      className={styles.button}
-                      to={`${userPath}/rediger`}
-                    >
+                    <Link className={styles.button} to={`${userPath}/rediger`}>
                       Rediger
                     </Link>
                     <Link
