@@ -139,10 +139,18 @@ export default function MemberWorkRequests() {
           <>
             <div className={styles.profile}>
               <h2>Mine oplysninger</h2>
-              <p><strong>Navn:</strong> {profile.navn}</p>
-              <p><strong>E-mail:</strong> {profile.email}</p>
-              <p><strong>Telefon:</strong> {profile.telefon || "—"}</p>
-              <p><strong>Adresse:</strong> {profile.adresse || "—"}</p>
+              <p>
+                <strong>Navn:</strong> {profile.navn}
+              </p>
+              <p>
+                <strong>E-mail:</strong> {profile.email}
+              </p>
+              <p>
+                <strong>Telefon:</strong> {profile.telefon || "—"}
+              </p>
+              <p>
+                <strong>Adresse:</strong> {profile.adresse || "—"}
+              </p>
             </div>
 
             <MemberRequestForm
@@ -190,7 +198,9 @@ function MemberRequestForm({
             disabled={sending || !hasServices}
             required
           >
-            <option value="" disabled>Vælg en ydelse</option>
+            <option value="" disabled>
+              Vælg en ydelse
+            </option>
             {services.map((service) => (
               <option key={service.id} value={String(service.id)}>
                 {service.navn}

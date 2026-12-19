@@ -118,9 +118,7 @@ function DeleteRequest({ requestId, token }) {
         <h1 className={styles.title}>Slet anmodning #{requestId}</h1>
 
         <ErrorBanner errorMessage={loadError} />
-        {!request && !loadError && (
-          <p role="status">Henter anmodning…</p>
-        )}
+        {!request && !loadError && <p role="status">Henter anmodning…</p>}
 
         {request && (
           <>
@@ -167,7 +165,9 @@ function RequestPreview({ request }) {
 
       <dl className={styles.requestInfo}>
         <dt>Kunde</dt>
-        <dd>{request.fornavn} {request.efternavn}</dd>
+        <dd>
+          {request.fornavn} {request.efternavn}
+        </dd>
 
         <dt>Kundetype</dt>
         <dd>{request.userId == null ? "Gæst" : "Medlem"}</dd>
@@ -178,4 +178,3 @@ function RequestPreview({ request }) {
     </div>
   );
 }
- 

@@ -3,26 +3,28 @@ import { Link, useNavigate } from "react-router-dom";
 import facade from "../../apiFacade";
 import logo from "../../assets/logo.png";
 import styles from "./Navbar.module.css";
+import ThemeToggle from "../../context/ThemeToggle.jsx";
+import LoggedIn from "../LoggedIn/LoggedIn.jsx";
 
 export default function Navbar({ loggedIn, onLogout }) {
-  const navigate = useNavigate();
-  const token = loggedIn ? facade.getToken() : null;
+  const navigate = useNavigate();                                             //ny side
+  const token = loggedIn ? facade.getToken() : null;                           //?if loget , get facade//: ellse
   const roles = token ? facade.getUserRoles() : [];
   const isAdmin = roles.includes("ADMIN");
   const isMember = roles.includes("MEDLEM");
   const memberToken = isMember && !isAdmin ? token : null;
-
+//state der gemmer profil 
   const [memberProfile, setMemberProfile] = useState(null);
 
   useEffect(() => {
     if (!memberToken) return;
-
+//klar gør,når logges ud, annuleres api-kaldet
     const controller = new AbortController();
     const { signal } = controller;
 
     async function loadProfile() {
       try {
-        // Hent navnet på det indloggede medlem.
+       // Hent medlemmets profil og gem navnet til navbaren
         const user = await facade.fetchFromServer("/users/me", {
           signal,
           jwt: memberToken,
@@ -32,31 +34,37 @@ export default function Navbar({ loggedIn, onLogout }) {
           setMemberProfile({ token: memberToken, name: user?.navn ?? "" });
         }
       } catch (error) {
+        //kun logges, hvis kaldet ikke er blevet afbrudt
         if (!signal.aborted) {
           console.error("Kunne ikke hente brugerens navn:", error);
         }
       }
     }
 
+// Planlæg profilhentning, hvis kaldet ikke er afbrudt.
     queueMicrotask(() => {
       if (!signal.aborted) {
         void loadProfile();
       }
     });
 
-    return () => controller.abort();
-  }, [memberToken]);
+   // Afbryd kaldet, når tokenet ændres, eller Navbar fjernes.
+return () => controller.abort();
+}, [memberToken]);
 
   const accountPath = isAdmin ? "/admin" : "/medlem";
-  const memberName =
-    memberProfile?.token === memberToken ? memberProfile.name : "";
-  const accountLabel = isAdmin ? "Admin" : memberName || "Min profil";
+  const memberName = memberProfile?.token === memberToken ? memberProfile.name : "";
+const accountLabel = isAdmin
+  ? "Admin"
+  : memberToken
+    ? <LoggedIn key={memberToken} loggedIn={true} token={memberToken} />
+    : "Min profil";
 
   function handleLogout() {
     onLogout();
     setMemberProfile(null);
 
-    // Giv andre åbne faner besked om logout.
+   // Opdater loginstatus i de andre faner.
     if (typeof BroadcastChannel !== "undefined") {
       const channel = new BroadcastChannel("maler-auth");
       channel.postMessage("logout");
@@ -77,10 +85,11 @@ export default function Navbar({ loggedIn, onLogout }) {
         <Link to="/ydelser" className={styles.ydelserButton}>
           Ydelser
         </Link>
+          <ThemeToggle />
       </div>
 
       <NavbarAccount
-        loggedIn={loggedIn}
+        loggedIn={loggedIn}  //prop 
         accountLabel={accountLabel}
         onOpenAccount={() => navigate(accountPath)}
         onLogin={() => navigate("/login")}
@@ -91,7 +100,7 @@ export default function Navbar({ loggedIn, onLogout }) {
   );
 }
 
-function NavbarAccount({
+function NavbarAccount({          //prop
   loggedIn,
   accountLabel,
   onOpenAccount,
@@ -104,6 +113,7 @@ function NavbarAccount({
       <a href="tel:+4527822320" className={styles.ydelserButton}>
         27 82 23 20
       </a>
+    
 
       {loggedIn ? (
         <>

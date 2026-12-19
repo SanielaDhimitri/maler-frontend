@@ -1,25 +1,25 @@
-import { createContext, useEffect, useState } from "react";
-import "./global.css";
-export const ThemeContext = createContext(null);
+import { createContext, useContext, useState, useEffect } from "react";
+
+const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState("light");
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
   useEffect(() => {
-    document.body.classList.add(theme);
-
-    return () => {
-      document.body.classList.remove(theme);
-    };
+    document.body.className = theme;
   }, [theme]);
-
-  function toggleTheme() {
-    setTheme((current) => (current === "light" ? "dark" : "light"));
-  }
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
+}
+
+export function useTheme() {
+  return useContext(ThemeContext);
 }

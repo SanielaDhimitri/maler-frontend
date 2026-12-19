@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; //Hooks
 import { Link, Navigate, useParams } from "react-router-dom";
 import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
@@ -169,7 +169,9 @@ function OfferDetails({ requestId, token }) {
           <section className={styles.card}>
             <h2>Kundeoplysninger</h2>
             <p>{request.userId == null ? "Gæst" : "Medlem"}</p>
-            <p>{request.fornavn} {request.efternavn}</p>
+            <p>
+              {request.fornavn} {request.efternavn}
+            </p>
             <p>E-mail: {request.email}</p>
             <p>Telefon: {request.telefon}</p>
             <p>Adresse: {request.adresse}</p>
@@ -279,7 +281,11 @@ function OfferForm({ offer, onSave, onCancel, saving, saveError }) {
       <ErrorBanner errorMessage={saveError} />
 
       <div className={styles.actions}>
-        <button type="submit" className={styles.primaryButton} disabled={saving}>
+        <button
+          type="submit"
+          className={styles.primaryButton}
+          disabled={saving}
+        >
           {saving ? "Gemmer…" : offer ? "Gem pris" : "Opret tilbud"}
         </button>
 

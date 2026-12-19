@@ -1,3 +1,4 @@
+//JS-modul,har funk der kommuniker med API.
 import ApiError from "../errors/ApiError.jsx";
 export const BASE_URL = "https://api.dhmalerogbyggeservice.dk/api";
 const TOKEN_KEY = "jwtToken";
@@ -51,26 +52,27 @@ export function unpackToken() {
 
 // Sender email og adgangskode til backend og gemmer JWT-tokenen.
 export async function login(credentials) {
+  //1.Pending – Venter på svar
   const response = await fetch(`${BASE_URL}/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(credentials),
   });
-
+//3. Rejected – Der opstår en fejl
 if (!response.ok) {
   throw new ApiError(
     response.status,
     `Login mislykkedes (${response.status}).`, //fx=Login mislykkedes (401)
   );
 }
-
+//2.Fulfilled – Modtager svar
   const data = await response.json();
   const jwt = data?.token ?? data?.jwt ?? data?.accessToken;
 
   if (!jwt) {
     throw new Error("Login-svaret mangler en JWT-token.");
   }
-
+//Gemmer JWT-token
   saveJwtToken(jwt);
   return data;
 }
@@ -78,11 +80,11 @@ if (!response.ok) {
 // Sender en forespørgsel til projektets API.
 export async function fetchFromServer(endpoint, options = {}) {
   const {
-    includeAuth = true,
-    jwt: providedJwt,
+    includeAuth = true, //JWT bruges som standard.
+    jwt: providedJwt, //gemmer det modtagne JWT
     method: optionMethod = "GET",
-    headers: optionHeaders,
-    body: optionBody,
+    headers: optionHeaders,//info
+    body: optionBody,//data, der skal sendes.
     ...restOptions
   } = options;
 

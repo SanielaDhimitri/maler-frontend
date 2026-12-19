@@ -4,15 +4,17 @@ import facade from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
 import styles from "./AdminEditProfile.module.css";
 
+//uændret adresse=deklareres 1 gang 
 const usersPath = "/admin/brugere";
 
 export default function AdminEditProfile() {
-  const { userId } = useParams();
+  const { userId } = useParams(); //læs parametre fra URL=id 5
 
+//mangler token
   if (!facade.getToken()) {
     return <Navigate to="/login" replace />;
   }
-
+//adgangskontrol i frontend= mangler Admin
   if (!facade.getUserRoles().includes("ADMIN")) {
     return <ErrorBanner errorMessage="Du har ikke adgang til denne side." />;
   }
@@ -21,13 +23,14 @@ export default function AdminEditProfile() {
 }
 
 function EditProfileForm({ userId }) {
+  //skifte side=Hook fra React Router
   const navigate = useNavigate();
   const userEndpoint = `/users/${encodeURIComponent(userId)}`;
 
   // URL til lokal test med JSON Server.
   // const userUrl = `http://localhost:4000${userEndpoint}`;
 
-  const [profile, setProfile] = useState(null);
+  const [profile, setProfile] = useState(null);//gemmer en verdi som opdateres
   const [loadError, setLoadError] = useState("");
   const [saveError, setSaveError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -37,17 +40,18 @@ function EditProfileForm({ userId }) {
   const [resettingPassword, setResettingPassword] = useState(false);
   const [resetError, setResetError] = useState("");
   const [resetSuccess, setResetSuccess] = useState("");
-
+//Knappen af login er deaktiveret mens adgangskoden gemmes
   const busy = saving || resettingPassword;
 
-  useEffect(() => {
-    const controller = new AbortController();
+useEffect(() => {
 
-    async function loadProfile() {
-      try {
-        const user = await facade.fetchFromServer(userEndpoint, {
-          signal: controller.signal,
-        });
+  const controller = new AbortController();                      // Gør det muligt at afbryde HTTP-kaldet.
+  async function loadProfile() {                                 // Henter brugerens profil fra API'et.
+    try {
+      const user = await facade.fetchFromServer(userEndpoint, {  // Sender fx GET /users/5 og venter på svaret.
+        signal: controller.signal,                               // Knytter kaldet til controlleren, så det kan afbrydes.
+      });
+
 
         // Alternativ til lokal test med JSON Server.
         // const response = await fetch(userUrl, { signal: controller.signal });
@@ -57,13 +61,14 @@ function EditProfileForm({ userId }) {
         // const user = await response.json();
 
         if (controller.signal.aborted) return;
-
+// Gem oplysningerne fra API'et i formularens state.
         setProfile({
           navn: user.navn ?? "",
           email: user.email ?? "",
           telefon: user.telefon ?? "",
           adresse: user.adresse,
         });
+        // Vis kun en fejlbesked, hvis kaldet ikke blev afbrudt.
       } catch {
         if (!controller.signal.aborted) {
           setLoadError("Brugeren kunne ikke hentes.");
@@ -71,7 +76,10 @@ function EditProfileForm({ userId }) {
       }
     }
 
+     // henter brugerens profil.
     loadProfile();
+
+    // Giver React en funktion, der kan afbryde API-kaldet.
     return () => controller.abort();
   }, [userEndpoint]);
 

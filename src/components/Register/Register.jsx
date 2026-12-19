@@ -3,6 +3,8 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { fetchFromServer } from "../../apiFacade";
 import ErrorBanner from "../../../errors/ErrorBanner.jsx";
 import styles from "./Register.module.css";
+import { Link } from "react-router-dom";
+
 
 const emptyFields = {
   fornavn: "",
@@ -111,6 +113,9 @@ export default function Register() {
 
   return (
     <main>
+       <Link to="/login" className="btn btn-outline-success ms-2 mt-2">
+  ← Gå tilbage
+</Link>
       <RegisterForm
         fields={fields}
         showPassword={showPassword}
@@ -144,6 +149,8 @@ function RegisterForm({
   onTogglePassword,
 }) {
   return (
+
+  
     <form onSubmit={onSubmit}>
       <table className={styles.table} role="presentation">
         <thead>
@@ -295,6 +302,7 @@ function RegisterForm({
       >
         {isSubmitting ? "Opretter konto…" : "Opret konto"}
       </button>
+
 
       <ErrorBanner errorMessage={message} />
       {successMessage && (

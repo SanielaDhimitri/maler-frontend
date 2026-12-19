@@ -73,16 +73,18 @@ export default function AdminUsers() {
 }
 
 function UsersTable({ users }) {
-  //Serch efter navn
+  //Serch efter navn, userstate
     const [query, setQuery] = useState("");
   const [sortDirection, setSortDirection] = useState("descending");
 
   const search = query.trim().toLocaleLowerCase("da-DK");
 
   const visibleUsers = users
+  //Higher-order function
     .filter((user) =>
       (user.navn ?? "").toLocaleLowerCase("da-DK").includes(search),
     )
+    //Higher-order function
     .sort((a, b) =>
       sortDirection === "ascending" ? a.id - b.id : b.id - a.id,
     );
@@ -136,7 +138,7 @@ function UsersTable({ users }) {
               <td colSpan={5}>Ingen brugere fundet.</td>
             </tr>
           )}
-
+             {/* Higher-order function */}
           {visibleUsers.map((user) => {
             const userPath = `/admin/brugere/${encodeURIComponent(user.id)}`;
 

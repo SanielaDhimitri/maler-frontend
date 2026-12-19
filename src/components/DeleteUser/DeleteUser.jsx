@@ -110,9 +110,7 @@ function DeleteConfirmation({ userId, token }) {
           <h1 className="h3 mb-3">Slet bruger</h1>
 
           <ErrorBanner errorMessage={loadError} />
-          {user === null && !loadError && (
-            <p role="status">Henter bruger…</p>
-          )}
+          {user === null && !loadError && <p role="status">Henter bruger…</p>}
 
           {user && (
             <DeleteUserForm
@@ -124,10 +122,7 @@ function DeleteConfirmation({ userId, token }) {
           )}
 
           {!deleting && (
-            <Link
-              className="btn btn-outline-secondary"
-              to={usersPath}
-            >
+            <Link className="btn btn-outline-secondary" to={usersPath}>
               ← Tilbage til brugere
             </Link>
           )}

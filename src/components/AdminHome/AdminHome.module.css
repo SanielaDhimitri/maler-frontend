@@ -1,29 +1,31 @@
+
 .menu {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 1rem 0 2rem;
+  display: grid; 
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* Bestemmer antallet og bredden af kolonnerne */
+  gap: 1rem; 
+  max-width: 46rem; 
+  margin: 0 auto; /* Centrerer menuen vandret */
+  padding: 1rem 0 2rem; 
 }
 
 .menuButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 4.5rem;
-  padding: 0.75rem 1rem;
-  font-size: 1.25rem;
-  font-weight: 600;
+  display: flex; 
+  align-items: center; 
+  justify-content: center; /* Centrerer teksten vandret */
+  min-height: 4.5rem; 
+  padding: 0.75rem 1rem; 
+  font-size: 1.25rem; /* Tekstens størrelse */
+  font-weight: 600; /* Gør teksten halvfed */
 }
 
+/* Responsivt design til skærme på højst 575px */
 @media (max-width: 575px) {
   .menu {
-    grid-template-columns: 1fr;
-    max-width: 24rem;
+    grid-template-columns: 1fr; /* Ændrer fra tre kolonner til én */
+    max-width: 24rem; 
   }
 
   .menuButton {
-    min-height: 3.75rem;
+    min-height: 3.75rem; /* Reducerer knappens minimumshøjde */
   }
 }

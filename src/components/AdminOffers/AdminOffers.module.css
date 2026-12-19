@@ -1,134 +1,139 @@
+/* Hovedsidens bredde */
 .page {
-  max-width: 760px;
-  margin: 0 auto;
+  max-width: 760px;         
+  margin: 0 auto;            
   padding: 1.5rem 1rem 3rem;
-  color: #26352c;
-  text-align: left;
+  color: #26352c; 
+  text-align: left; 
 }
-
+/* Overskriftens  */
 .title {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.25rem; 
   color: #26352c;
-  text-align: left;
+  text-align: left; 
 }
-
+ 
 .details,
 .form {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
 }
-
+/* Kortet */
 .card {
-  padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid #d3dfd2;
-  border-radius: 12px;
-  background: #f4f2ed;
-  overflow-wrap: anywhere;
+  padding: clamp(1rem, 3vw, 1.5rem); 
+  border: 1px solid #d3dfd2; 
+  border-radius: 12px; 
+  background: #f4f2ed; 
+  overflow-wrap: anywhere; /* Lange ord går ned på næste linje */
 }
-
+/* Overskrifter af kortet */
 .card h2 {
-  margin: 0 0 0.75rem;
-  color: #26352c;
-  font-size: 1.2rem;
+  margin: 0 0 0.75rem; 
+  color: #26352c; 
+  font-size: 1.2rem; /* Størrelse på teksten */
   text-align: left;
 }
 
 .card p {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.5rem; 
 }
 
+
 .card > p:last-child {
-  margin-bottom: 0;
+  margin-bottom: 0; /* Fjerner afstanden under sidste afsnit */
 }
 
 .price {
   margin: 0 0 0.5rem;
-  color: #304638;
-  font-size: 1.1rem;
+  color: #304638; 
+  font-size: 1.1rem; 
 }
 
+/* Bevarer linjeskift i beskrivelsen og bryder lange ord */
 .description {
-  margin: 0 0 0.75rem;
-  font: inherit;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  margin: 0 0 0.75rem; 
+  font: inherit; /* Bruger den samme skrifttype som resten */
+  white-space: pre-wrap; /* Bevarer linjeskift i teksten */
+  overflow-wrap: anywhere; /* Bryder lange ord */
 }
-
+/*  formularen og navigationsområdet */
 .form,
 .navigation {
   margin-top: 1rem;
 }
 
 .field {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.35rem;
 }
 
 .field label {
-  font-weight: 600;
+  font-weight: 600; /* Gør teksten lidt tykkere */
 }
-
+/* inputfelter */
 .input {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid #829786;
-  border-radius: 8px;
-  background: #fff;
-  color: #26352c;
-  font: inherit;
+  box-sizing: border-box; /* Medregner kant og padding i bredden */
+  width: 100%; 
+  min-width: 0; /* Tillader feltet at blive mindre */
+  min-height: 44px; /* Sætter feltets mindstehøjde */
+  padding: 0.6rem 0.75rem; 
+  border: 1px solid #829786; 
+  border-radius: 8px; 
+  background: #fff; 
+  color: #26352c; 
+  font: inherit; /* Bruger den samme skrifttype som resten */
 }
 
 textarea.input {
-  resize: vertical;
+  resize: vertical; /* Gør tekstfeltet højere eller lavere */
 }
-
+/* Flexbox placerer knapperne på række. De går til næste række, hvis der mangler plads */
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  display: flex; 
+  flex-wrap: wrap; /* Flytter knapperne ned, hvis der ikke er plads */
+  gap: 0.75rem; 
 }
-
+/*centrering af knapindhold */
 .primaryButton,
 .secondaryButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-height: 44px;
+  display: inline-flex; /* Placerer indholdet i knappen med Flexbox */
+  align-items: center; /* Centrerer indholdet lodret */
+  justify-content: center; /* Centrerer indholdet vandret */
+  box-sizing: border-box; /* Medregner kant og padding i størrelsen */
+  min-height: 44px; 
   padding: 0.55rem 0.9rem;
-  border: 1px solid #829786;
-  border-radius: 8px;
-  background: #dce8de;
+  border: 1px solid #829786; 
+  border-radius: 8px; 
+  background: #dce8de; 
   color: #26352c;
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
+  font: inherit; /* Bruger den samme skrifttype som resten */
+  font-weight: 600; /* Gør teksten lidt tykkere */
+  text-decoration: none; 
+  cursor: pointer; /* Viser en hånd ved klik */
 }
 
 .primaryButton {
   border-color: #304638;
-  background: #304638;
-  color: #fff;
+  background: #304638; 
+  color: #fff; 
 }
 
 .secondaryButton:not(:disabled):hover {
-  background: #cbdccc;
+  background: #cbdccc; /* Skifter farve, når man holder musen over knappen */
 }
 
 .primaryButton:not(:disabled):hover {
-  background: #26352c;
+  background: #26352c; /* Skifter farve, når man holder musen over knappen */
 }
 
 .form :disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
+  opacity: 0.65; /* Gør deaktiverede felter lysere */
+  cursor: not-allowed; /* Viser, at feltet ikke kan bruges */
 }
 
 .page :is(a, button, input, textarea):focus-visible {
-  outline: 2px solid #304638;
-  outline-offset: 3px;
+  outline: 2px solid #304638; /* Markerer elementet ved tastaturfokus */
+  outline-offset: 3px; /* Afstand mellem markeringen og elementet */
 }

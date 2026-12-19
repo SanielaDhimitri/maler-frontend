@@ -107,9 +107,7 @@ function DeleteConfirmation({ serviceId, token }) {
         <h1 className={styles.title}>Slet ydelse</h1>
 
         <ErrorBanner errorMessage={loadError} />
-        {service === null && !loadError && (
-          <p role="status">Henter ydelse…</p>
-        )}
+        {service === null && !loadError && <p role="status">Henter ydelse…</p>}
 
         {service ? (
           <DeleteServiceForm

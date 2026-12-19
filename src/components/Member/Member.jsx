@@ -105,9 +105,7 @@ function MemberProfile({ profile, error }) {
       <h2 className="h4 mb-3">Mine oplysninger</h2>
 
       <ErrorBanner errorMessage={error} />
-      {profile === null && !error && (
-        <p role="status">Henter oplysninger…</p>
-      )}
+      {profile === null && !error && <p role="status">Henter oplysninger…</p>}
 
       {profile && (
         <dl className="row mb-3">
@@ -138,9 +136,7 @@ function MemberRequests({ requests, error }) {
       <h2 className="h4 mb-3">Mine anmodninger</h2>
 
       <ErrorBanner errorMessage={error} />
-      {requests === null && !error && (
-        <p role="status">Henter anmodninger…</p>
-      )}
+      {requests === null && !error && <p role="status">Henter anmodninger…</p>}
       {requests?.length === 0 && <p>Du har endnu ingen anmodninger.</p>}
 
       {requests?.length > 0 && (

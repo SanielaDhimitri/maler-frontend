@@ -22,7 +22,7 @@ export default function Login({ login }) {
     if (isSubmitting) return;
 
     const trimmedEmail = email.trim();
-
+///valider
     const errors = {
       email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
         ? ""
@@ -151,7 +151,11 @@ function LoginForm({
         </div>
 
         {fieldErrors.password && (
-          <p id="login-password-error" className={styles.fieldError} role="alert">
+          <p
+            id="login-password-error"
+            className={styles.fieldError}
+            role="alert"
+          >
             {fieldErrors.password}
           </p>
         )}

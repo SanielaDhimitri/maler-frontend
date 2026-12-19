@@ -173,9 +173,7 @@ export default function AdminServices() {
       )}
 
       <ErrorBanner errorMessage={loadError} />
-      {!loadError && services === null && (
-        <p role="status">Henter ydelser…</p>
-      )}
+      {!loadError && services === null && <p role="status">Henter ydelser…</p>}
       {services?.length === 0 && <p>Der er ingen ydelser endnu.</p>}
 
       {services?.length > 0 && (

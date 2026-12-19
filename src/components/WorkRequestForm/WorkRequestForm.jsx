@@ -5,6 +5,7 @@ import ErrorBanner from "../../../errors/ErrorBanner.jsx";
 import styles from "./WorkRequestForm.module.css";
 import RequestSuccess from "./RequestSuccess.jsx";
 
+
 const emptyFields = {
   fornavn: "",
   efternavn: "",
