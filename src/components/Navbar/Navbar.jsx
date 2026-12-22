@@ -30,8 +30,8 @@ export default function Navbar({ loggedIn, onLogout }) {
           jwt: memberToken,
         });
 
-        if (!signal.aborted) {
-          setMemberProfile({ token: memberToken, name: user?.navn ?? "" });
+        if (!signal.aborted) {//api kald ikke afdryd
+          setMemberProfile({ token: memberToken, name: user?.navn ?? "" });//tag navn Anner eller ""
         }
       } catch (error) {
         //kun logges, hvis kaldet ikke er blevet afbrudt
@@ -87,7 +87,7 @@ const accountLabel = isAdmin
         </Link>
           <ThemeToggle />
       </div>
-
+//vises i navbar
       <NavbarAccount
         loggedIn={loggedIn}  //prop 
         accountLabel={accountLabel}
@@ -117,11 +117,9 @@ function NavbarAccount({          //prop
 
       {loggedIn ? (
         <>
-          <button
-            type="button"
+          <button type="button"
             className={styles.ydelserButton}
-            onClick={onOpenAccount}
-          >
+            onClick={onOpenAccount} >
             {accountLabel}
           </button>
 

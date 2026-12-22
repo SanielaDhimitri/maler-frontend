@@ -26,7 +26,8 @@ import AdminEditProfile from "./components/AdminEditProfile/AdminEditProfile.jsx
 import ErrorBoundary from "../errors/ErrorBoundary.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-//LoginRoute sender login-funktionen fra App videre til Login-komponenten
+
+//En rute fortæller React Router, hvilken komponent der skal vises på skærmen, når brugeren åbner en bestemt adresse.
 function LoginRoute() {
   const { login } = useOutletContext();
 
@@ -41,7 +42,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
    {/* Samler appens ruter */}
 <Routes>
    {/* Route forbinder URL med komponent */}
-  <Route path="/" element={
+    <Route path="/" element={
       <ErrorBoundary>
         {/* Viser en fejlbesked ved renderingsfejl */}
         <App />

@@ -54,7 +54,7 @@ export default function Services() {
        //setServices([...data, null]);
         }
       } catch {
-         // Rejected – forespørgslen mislykkedes
+         //3 Rejected – forespørgslen mislykkedes
         if (!signal.aborted) {
           setError("Ydelserne kunne ikke hentes.");
         }

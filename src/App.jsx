@@ -27,7 +27,7 @@ export default function App() {
   }
 
   async function login(email, password) {
-    await facade.login(email, password);
+    await facade.login(email, password);   //login
     handleLoginSuccess();
   }
 
