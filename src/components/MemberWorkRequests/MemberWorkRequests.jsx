@@ -5,6 +5,22 @@ import ErrorBanner from "../../../errors/ErrorBanner.jsx";
 import styles from "./MemberWorkRequests.module.css";
 
 const memberPath = "/medlem";
+const MEMBER_DRAFT_KEY = "memberWorkRequestDraft";
+
+function getMemberDraft() {
+  const savedDraft = sessionStorage.getItem(MEMBER_DRAFT_KEY);
+
+  if (!savedDraft) {
+    return { serviceId: "", description: "" };
+  }
+
+  try {
+    return JSON.parse(savedDraft);
+  } catch {
+    sessionStorage.removeItem(MEMBER_DRAFT_KEY);
+    return { serviceId: "", description: "" };
+  }
+}
 
 export default function MemberWorkRequests() {
   const token = facade.getToken();
@@ -15,8 +31,13 @@ export default function MemberWorkRequests() {
   const [loadError, setLoadError] = useState("");
   const [submitError, setSubmitError] = useState("");
   const [sending, setSending] = useState(false);
-  const [serviceId, setServiceId] = useState("");
-  const [description, setDescription] = useState("");
+  const [serviceId, setServiceId] = useState(
+  () => getMemberDraft().serviceId ?? "",
+);
+
+const [description, setDescription] = useState(
+  () => getMemberDraft().description ?? "",
+);
 
   useEffect(() => {
     if (!token) return;
@@ -67,14 +88,28 @@ export default function MemberWorkRequests() {
       setServices([]);
       setLoadError("");
       setSubmitError("");
-      setServiceId("");
-      setDescription("");
-
       void loadForm();
     });
 
     return () => controller.abort();
   }, [token]);
+
+    useEffect(() => {
+    if (!token) return;
+
+    if (!serviceId && !description.trim()) {
+      sessionStorage.removeItem(MEMBER_DRAFT_KEY);
+      return;
+    }
+
+    sessionStorage.setItem(
+      MEMBER_DRAFT_KEY,
+      JSON.stringify({
+        serviceId,
+        description,
+      }),
+    );
+  }, [token, serviceId, description]);
 
   if (!token) return <Navigate to="/login" replace />;
 
@@ -112,7 +147,7 @@ export default function MemberWorkRequests() {
           beskrivelse,
         },
       });
-
+      sessionStorage.removeItem(MEMBER_DRAFT_KEY);
       navigate(memberPath, { replace: true });
     } catch (error) {
       setSubmitError(

@@ -32,8 +32,9 @@ export default function App() {
   }
 
   function handleLogout() {
-    facade.logout();
-    setLoggedIn(false);
+ facade.logout();
+sessionStorage.removeItem("memberWorkRequestDraft");
+setLoggedIn(false);
   }
 
   return (
